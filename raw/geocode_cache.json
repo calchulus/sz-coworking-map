@@ -1,0 +1,2267 @@
+{
+ "TCL大厦 深圳": [
+  {
+   "place_id": 238292682,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 694157070,
+   "lat": "22.5423219",
+   "lon": "113.9479392",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "TCL大厦",
+   "display_name": "TCL大厦, 高新区社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5419351",
+    "22.5426117",
+    "113.9469337",
+    "113.9489466"
+   ]
+  },
+  {
+   "place_id": 237976636,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 172763030,
+   "lat": "22.5423363",
+   "lon": "113.9477876",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "TCL大厦",
+   "display_name": "TCL大厦, 高新南一道, 高新区社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5419976",
+    "22.5425148",
+    "113.9469903",
+    "113.9485916"
+   ]
+  }
+ ],
+ "华润置地大厦D座 深圳": [
+  {
+   "place_id": 238179289,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 533679841,
+   "lat": "22.5454422",
+   "lon": "113.9497033",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "华润置地大厦D座",
+   "display_name": "华润置地大厦D座, 科发路, 大冲, 大冲社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5451771",
+    "22.5456094",
+    "113.9494326",
+    "113.9499721"
+   ]
+  }
+ ],
+ "康佳研发大厦 深圳": [
+  {
+   "place_id": 237747932,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 255737531,
+   "lat": "22.5422942",
+   "lon": "113.9522457",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "康佳研发大厦",
+   "display_name": "康佳研发大厦, 28, 科技南十二路, 高新区社区, 粤海街道, 南山区, 深圳市, 广东省, 518063, 中国",
+   "boundingbox": [
+    "22.5420403",
+    "22.5425595",
+    "113.9516332",
+    "113.9525759"
+   ]
+  }
+ ],
+ "威新软件科技园 深圳": [],
+ "安联大厦 深圳 福田": [
+  {
+   "place_id": 237091235,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 270044025,
+   "lat": "22.5449760",
+   "lon": "114.0585464",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "安联大厦",
+   "display_name": "安联大厦, 2018, 金田路, 福中社区, 莲花街道, 福田区, 深圳市, 广东省, 518035, 中国",
+   "boundingbox": [
+    "22.5446543",
+    "22.5452963",
+    "114.0583569",
+    "114.0587359"
+   ]
+  }
+ ],
+ "时代金融中心 深圳": [
+  {
+   "place_id": 236851793,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 269950865,
+   "lat": "22.5406447",
+   "lon": "114.0502536",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "时代金融中心",
+   "display_name": "时代金融中心, 兴融一路, 福安社区, 福田街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5404085",
+    "22.5408809",
+    "114.0497603",
+    "114.0507469"
+   ]
+  }
+ ],
+ "NEO大厦 深圳": [
+  {
+   "place_id": 236994947,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 665100524,
+   "lat": "22.5388049",
+   "lon": "114.0252010",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "B座",
+   "display_name": "B座, 深南大道辅路, 泰然社区, 天安社区, 沙头街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5385804",
+    "22.5390294",
+    "114.0250279",
+    "114.0253740"
+   ]
+  }
+ ],
+ "地王大厦 深圳": [
+  {
+   "place_id": 237340867,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 64601041,
+   "lat": "22.5453106",
+   "lon": "114.1055353",
+   "category": "tourism",
+   "type": "attraction",
+   "place_rank": 30,
+   "importance": 0.5005129877673589,
+   "addresstype": "tourism",
+   "name": "地王大厦",
+   "display_name": "地王大厦, 5002号, 深南东路, 蔡屋围, 人民桥社区, 桂园街道, 罗湖区, 深圳市, 广东省, 518031, 中国",
+   "boundingbox": [
+    "22.5450318",
+    "22.5456507",
+    "114.1052675",
+    "114.1057783"
+   ]
+  }
+ ],
+ "汉国中心 深圳": [
+  {
+   "place_id": 236931653,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 617463314,
+   "lat": "22.5421787",
+   "lon": "114.0751599",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "汉国中心",
+   "display_name": "汉国中心, 3031, 深南大道, 福南社区, 福田街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5420028",
+    "22.5423547",
+    "114.0749138",
+    "114.0754059"
+   ]
+  }
+ ],
+ "侨城坊 深圳": [
+  {
+   "place_id": 238148408,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 674563581,
+   "lat": "22.5551931",
+   "lon": "113.9755331",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "侨城坊",
+   "display_name": "侨城坊, 侨城北社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5536863",
+    "22.5563282",
+    "113.9739275",
+    "113.9772736"
+   ]
+  },
+  {
+   "place_id": 238229013,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8285753113,
+   "lat": "22.5545273",
+   "lon": "113.9742384",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "侨城坊",
+   "display_name": "侨城坊, 侨香路, 侨城北社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5544773",
+    "22.5545773",
+    "113.9741884",
+    "113.9742884"
+   ]
+  },
+  {
+   "place_id": 238252475,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1426350899,
+   "lat": "22.5543032",
+   "lon": "113.9753269",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "1栋",
+   "display_name": "1栋, 侨发路, 侨城北社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5540488",
+    "22.5545575",
+    "113.9750481",
+    "113.9756057"
+   ]
+  },
+  {
+   "place_id": 238176111,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1426350900,
+   "lat": "22.5547387",
+   "lon": "113.9743628",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "2栋",
+   "display_name": "2栋, 侨香路, 侨城北社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5544946",
+    "22.5549829",
+    "113.9740934",
+    "113.9746321"
+   ]
+  },
+  {
+   "place_id": 237381143,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1426350898,
+   "lat": "22.5546182",
+   "lon": "113.9757818",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "11栋",
+   "display_name": "11栋, 侨发路, 侨城北社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5544211",
+    "22.5548152",
+    "113.9755683",
+    "113.9759952"
+   ]
+  }
+ ],
+ "新材料大厦 深圳 罗湖": [],
+ "深润中心 深圳": [
+  {
+   "place_id": 239506318,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 11576599910,
+   "lat": "22.6278013",
+   "lon": "114.0165713",
+   "category": "amenity",
+   "type": "fast_food",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "麦当劳",
+   "display_name": "麦当劳, 60, 中梅路, 大岭社区, 民治街道, 龙华区, 深圳市, 广东省, 518131, 中国",
+   "boundingbox": [
+    "22.6277513",
+    "22.6278513",
+    "114.0165213",
+    "114.0166213"
+   ]
+  }
+ ],
+ "华阳中心 深圳 龙华": [
+  {
+   "place_id": 237957184,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1208338770,
+   "lat": "22.6781827",
+   "lon": "113.9882490",
+   "category": "building",
+   "type": "retail",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "羊台山美食文化街",
+   "display_name": "羊台山美食文化街, 西大街, 大浪商业中心 / 后浪新天地, 同胜社区, 大浪街道, 龙华区, 深圳市, 广东省, 518109, 中国",
+   "boundingbox": [
+    "22.6779245",
+    "22.6784410",
+    "113.9878249",
+    "113.9886731"
+   ]
+  }
+ ],
+ "粤美特大厦 深圳": [
+  {
+   "place_id": 238076510,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 694157076,
+   "lat": "22.5364682",
+   "lon": "113.9490001",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "粤美特大厦",
+   "display_name": "粤美特大厦, 1, 高新南七道, 高新区社区, 粤海街道, 南山区, 深圳市, 广东省, 518063, 中国",
+   "boundingbox": [
+    "22.5362623",
+    "22.5366741",
+    "113.9487742",
+    "113.9492259"
+   ]
+  }
+ ],
+ "天利中央商务广场 深圳": [],
+ "A8音乐大厦 深圳": [
+  {
+   "place_id": 238104606,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 522138049,
+   "lat": "22.5253145",
+   "lon": "113.9338530",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "A8音乐大厦",
+   "display_name": "A8音乐大厦, 1002, 高新南九道, 深圳市软件产业基地, 滨海社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5251322",
+    "22.5256561",
+    "113.9335485",
+    "113.9342074"
+   ]
+  }
+ ],
+ "中洲控股金融中心 深圳": [
+  {
+   "place_id": 235733576,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 376514994,
+   "lat": "22.5204836",
+   "lon": "113.9288750",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.43995261775923533,
+   "addresstype": "commercial",
+   "name": "SCC中洲控股中心",
+   "display_name": "SCC中洲控股中心, 海珠社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5197259",
+    "22.5211457",
+    "113.9280702",
+    "113.9297178"
+   ]
+  }
+ ],
+ "永新汇 深圳 南山": [
+  {
+   "place_id": 239027713,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 13299606414,
+   "lat": "22.5120880",
+   "lon": "113.9141720",
+   "category": "amenity",
+   "type": "bank",
+   "place_rank": 30,
+   "importance": 0.3514206354333152,
+   "addresstype": "amenity",
+   "name": "珠海华润银行",
+   "display_name": "珠海华润银行, 永新汇, 东滨路, 登良社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5120380",
+    "22.5121380",
+    "113.9141220",
+    "113.9142220"
+   ]
+  },
+  {
+   "place_id": 237133153,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1347327523,
+   "lat": "22.5125284",
+   "lon": "113.9148805",
+   "category": "amenity",
+   "type": "office",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "永新汇",
+   "display_name": "永新汇, 4078, 东滨路, 登良社区, 南山街道, 南山区, 深圳市, 广东省, 518054, 中国",
+   "boundingbox": [
+    "22.5106267",
+    "22.5143096",
+    "113.9136958",
+    "113.9162064"
+   ]
+  }
+ ],
+ "大悦城 深圳 宝安": [
+  {
+   "place_id": 239692524,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1372266577,
+   "lat": "22.5721969",
+   "lon": "113.8974988",
+   "category": "landuse",
+   "type": "retail",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "retail",
+   "name": "深圳大悦城",
+   "display_name": "深圳大悦城, 宝民社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5708879",
+    "22.5735393",
+    "113.8960839",
+    "113.8989042"
+   ]
+  },
+  {
+   "place_id": 238666739,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1372266580,
+   "lat": "22.5714116",
+   "lon": "113.8958669",
+   "category": "landuse",
+   "type": "residential",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "residential",
+   "name": "中粮大悦城·天玺壹号",
+   "display_name": "中粮大悦城·天玺壹号, 宝民社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5705820",
+    "22.5723252",
+    "113.8948562",
+    "113.8968804"
+   ]
+  },
+  {
+   "place_id": 236948443,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1372266581,
+   "lat": "22.5706428",
+   "lon": "113.8966359",
+   "category": "landuse",
+   "type": "residential",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "residential",
+   "name": "中粮大悦城·铂悦",
+   "display_name": "中粮大悦城·铂悦, 宝民社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5698085",
+    "22.5714958",
+    "113.8956706",
+    "113.8975887"
+   ]
+  },
+  {
+   "place_id": 238962942,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1372266579,
+   "lat": "22.5725816",
+   "lon": "113.8946880",
+   "category": "landuse",
+   "type": "residential",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "residential",
+   "name": "中粮大悦城·天玺壹号(雅轩)",
+   "display_name": "中粮大悦城·天玺壹号(雅轩), 宝民社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5719175",
+    "22.5732554",
+    "113.8939143",
+    "113.8954685"
+   ]
+  },
+  {
+   "place_id": 238666676,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 13235909602,
+   "lat": "22.5723994",
+   "lon": "113.8975302",
+   "category": "amenity",
+   "type": "cafe",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "星巴克",
+   "display_name": "星巴克, 深圳大悦城, 创业二路, 宝民社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5723494",
+    "22.5724494",
+    "113.8974802",
+    "113.8975802"
+   ]
+  }
+ ],
+ "创维海外发展大厦 深圳": [],
+ "新时代广场 深圳 蛇口": [],
+ "泰华梧桐中心 深圳": [],
+ "前海世茂金融中心 深圳": [
+  {
+   "place_id": 238236204,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 13227373783,
+   "lat": "22.5323383",
+   "lon": "113.8944961",
+   "category": "amenity",
+   "type": "bank",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "江苏银行",
+   "display_name": "江苏银行, 金谷南二街, 卓越·前海壹号, 桂湾社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5322883",
+    "22.5323883",
+    "113.8944461",
+    "113.8945461"
+   ]
+  },
+  {
+   "place_id": 238228209,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9382239209,
+   "lat": "22.5326860",
+   "lon": "113.8936607",
+   "category": "amenity",
+   "type": "bank",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "广发银行",
+   "display_name": "广发银行, 金融街, 卓越·前海壹号, 桂湾社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5326360",
+    "22.5327360",
+    "113.8936107",
+    "113.8937107"
+   ]
+  }
+ ],
+ "前海HOP国际 深圳": [
+  {
+   "place_id": 237939231,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 610012700,
+   "lat": "22.5531420",
+   "lon": "113.8827232",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "前海HOP国际",
+   "display_name": "前海HOP国际, 19, 兴华一路, 宝安中心区, 海旺社区, 新安街道, 宝安区, 深圳市, 广东省, 518133, 中国",
+   "boundingbox": [
+    "22.5528352",
+    "22.5534486",
+    "113.8823931",
+    "113.8830534"
+   ]
+  }
+ ],
+ "深圳湾钻石塔 深圳": [],
+ "嘉里建设广场 深圳": [],
+ "海岸大厦 深圳 南山": [
+  {
+   "place_id": 238223441,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 238550176,
+   "lat": "22.5200730",
+   "lon": "113.9223077",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "西海岸大厦",
+   "display_name": "西海岸大厦, 2251, 南海大道, 南光社区, 南山街道, 南山区, 深圳市, 广东省, 518054, 中国",
+   "boundingbox": [
+    "22.5199152",
+    "22.5202308",
+    "113.9221217",
+    "113.9224937"
+   ]
+  },
+  {
+   "place_id": 238195864,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 238549186,
+   "lat": "22.5174177",
+   "lon": "113.9233792",
+   "category": "building",
+   "type": "apartments",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "A座",
+   "display_name": "A座, 创业路, 创业路社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5172407",
+    "22.5175946",
+    "113.9232189",
+    "113.9235394"
+   ]
+  }
+ ],
+ "阿里云大厦 深圳": [],
+ "深圳湾科技生态园 深圳": [
+  {
+   "place_id": 237194140,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 534150961,
+   "lat": "22.5336081",
+   "lon": "113.9474950",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "深圳湾科技生态园",
+   "display_name": "深圳湾科技生态园, 高新区社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5302733",
+    "22.5354835",
+    "113.9453279",
+    "113.9499318"
+   ]
+  }
+ ],
+ "新华保险大厦 深圳": [
+  {
+   "place_id": 238014055,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 269937910,
+   "lat": "22.5406603",
+   "lon": "114.0473431",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "新华保险大厦",
+   "display_name": "新华保险大厦, 民田路, 福安社区, 福田街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5403414",
+    "22.5407942",
+    "114.0470487",
+    "114.0476391"
+   ]
+  }
+ ],
+ "深圳湾创业广场 深圳": [],
+ "锦绣科学园 深圳 龙华": [
+  {
+   "place_id": 236780767,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 670377759,
+   "lat": "22.7112427",
+   "lon": "114.0671555",
+   "category": "leisure",
+   "type": "hackerspace",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "leisure",
+   "name": "锦绣科学园",
+   "display_name": "锦绣科学园, 五和大道, 老村社区, 观湖街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.7096757",
+    "22.7125512",
+    "114.0655256",
+    "114.0691809"
+   ]
+  },
+  {
+   "place_id": 237051574,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 11731360839,
+   "lat": "22.7105276",
+   "lon": "114.0687991",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "锦绣科学园",
+   "display_name": "锦绣科学园, 五和大道, 老村社区, 观湖街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.7104776",
+    "22.7105776",
+    "114.0687491",
+    "114.0688491"
+   ]
+  }
+ ],
+ "创业壹号 深圳 蛇口": [],
+ "嘉鸿泰工业园 深圳": [],
+ "东部华侨城 天麓": [
+  {
+   "place_id": 237024034,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 8903005,
+   "lat": "22.6381920",
+   "lon": "114.2687407",
+   "category": "tourism",
+   "type": "theme_park",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "tourism",
+   "name": "东部华侨城 - 茶溪谷",
+   "display_name": "东部华侨城 - 茶溪谷, 上下库连接公路, 盐田街道, 盐田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.6324305",
+    "22.6440069",
+    "114.2626022",
+    "114.2785299"
+   ]
+  },
+  {
+   "place_id": 237186115,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 5434483371,
+   "lat": "22.6055717",
+   "lon": "114.2978383",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "东部华侨城西门",
+   "display_name": "东部华侨城西门, 环碧路, 东海岸社区, 梅沙街道, 盐田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.6055217",
+    "22.6056217",
+    "114.2977883",
+    "114.2978883"
+   ]
+  }
+ ],
+ "月亮湾山庄 深圳": [
+  {
+   "place_id": 237316484,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 247155658,
+   "lat": "22.4927834",
+   "lon": "113.8834022",
+   "category": "landuse",
+   "type": "residential",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "residential",
+   "name": "月亮湾山庄",
+   "display_name": "月亮湾山庄, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.4911694",
+    "22.4944862",
+    "113.8807611",
+    "113.8864583"
+   ]
+  },
+  {
+   "place_id": 237250234,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9657459863,
+   "lat": "22.4910765",
+   "lon": "113.8869185",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "月亮湾山庄",
+   "display_name": "月亮湾山庄, 欣月路, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.4910265",
+    "22.4911265",
+    "113.8868685",
+    "113.8869685"
+   ]
+  }
+ ],
+ "中天元物流大厦 深圳": [],
+ "数码大厦 深圳 南山": [
+  {
+   "place_id": 238155384,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 775770564,
+   "lat": "22.5393269",
+   "lon": "113.8939311",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "腾讯数码大厦",
+   "display_name": "腾讯数码大厦, 桂湾社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5382203",
+    "22.5404571",
+    "113.8933879",
+    "113.8944766"
+   ]
+  },
+  {
+   "place_id": 237432451,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 12037160148,
+   "lat": "22.5405005",
+   "lon": "113.8938318",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "腾讯数码大厦",
+   "display_name": "腾讯数码大厦, 桂湾二路, 桂湾社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5404505",
+    "22.5405505",
+    "113.8937818",
+    "113.8938818"
+   ]
+  }
+ ],
+ "中钢大厦 深圳 南山": [
+  {
+   "place_id": 234466553,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 736645101,
+   "lat": "22.5120644",
+   "lon": "113.9358688",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "中建钢构大厦",
+   "display_name": "中建钢构大厦, 兰月四街, 蔚蓝社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5118509",
+    "22.5122780",
+    "113.9355259",
+    "113.9362116"
+   ]
+  }
+ ],
+ "中兴工业城 深圳": [
+  {
+   "place_id": 237365344,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1305893994,
+   "lat": "22.6232645",
+   "lon": "113.8508133",
+   "category": "landuse",
+   "type": "industrial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "industrial",
+   "name": "钟屋泰兴隆工业城",
+   "display_name": "钟屋泰兴隆工业城, 鹤洲, 航城街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6225614",
+    "22.6239671",
+    "113.8494341",
+    "113.8521926"
+   ]
+  }
+ ],
+ "南油第二工业区 深圳": [
+  {
+   "place_id": 237532257,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1347327528,
+   "lat": "22.5136749",
+   "lon": "113.9187398",
+   "category": "landuse",
+   "type": "industrial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "industrial",
+   "name": "南油第二工业区",
+   "display_name": "南油第二工业区, 19, 登良社区, 南山街道, 南山区, 深圳市, 广东省, 518054, 中国",
+   "boundingbox": [
+    "22.5127983",
+    "22.5147684",
+    "113.9177436",
+    "113.9198944"
+   ]
+  },
+  {
+   "place_id": 237809419,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 238549184,
+   "lat": "22.5142370",
+   "lon": "113.9188908",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "202栋",
+   "display_name": "202栋, 向南路, 登良社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5138441",
+    "22.5146299",
+    "113.9184490",
+    "113.9193325"
+   ]
+  },
+  {
+   "place_id": 237497852,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1103062601,
+   "lat": "22.5131736",
+   "lon": "113.9191047",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "207栋",
+   "display_name": "207栋, 粤海路, 登良社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5128675",
+    "22.5135993",
+    "113.9189276",
+    "113.9197802"
+   ]
+  },
+  {
+   "place_id": 234543323,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 238549189,
+   "lat": "22.5138702",
+   "lon": "113.9185807",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "203栋",
+   "display_name": "203栋, 向南路, 登良社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5135817",
+    "22.5141586",
+    "113.9182544",
+    "113.9189071"
+   ]
+  },
+  {
+   "place_id": 234453510,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 238549190,
+   "lat": "22.5135577",
+   "lon": "113.9182798",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "204栋",
+   "display_name": "204栋, 粤海路, 登良社区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5132692",
+    "22.5138461",
+    "113.9179534",
+    "113.9186061"
+   ]
+  }
+ ],
+ "园博园 深圳 福田": [
+  {
+   "place_id": 235489604,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 207170378,
+   "lat": "22.5403221",
+   "lon": "113.9985698",
+   "category": "leisure",
+   "type": "park",
+   "place_rank": 24,
+   "importance": 0.3656661556590361,
+   "addresstype": "park",
+   "name": "深圳国际园林花卉博览园",
+   "display_name": "深圳国际园林花卉博览园, 香蜜湖街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5351738",
+    "22.5456403",
+    "113.9925558",
+    "114.0073907"
+   ]
+  }
+ ],
+ "G&G创意社区 深圳": [],
+ "深业金融基地 深圳": [],
+ "华中科技大学深圳产学研基地 深圳": [
+  {
+   "place_id": 238133263,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 533466838,
+   "lat": "22.5317438",
+   "lon": "113.9389279",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "华中科技大学深圳产学研基地",
+   "display_name": "华中科技大学深圳产学研基地, 粤兴四道, 深圳虚拟大学园, 高新区社区, 粤海街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5313115",
+    "22.5322303",
+    "113.9387375",
+    "113.9393622"
+   ]
+  }
+ ],
+ "泰然大厦 深圳 福田": [],
+ "深业创智大厦 深圳": [],
+ "创智云城 深圳 南山": [
+  {
+   "place_id": 238150047,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 533916244,
+   "lat": "22.5814701",
+   "lon": "113.9348458",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "创智云城",
+   "display_name": "创智云城, 云城社区, 西丽街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5797886",
+    "22.5830990",
+    "113.9328116",
+    "113.9368426"
+   ]
+  }
+ ],
+ "前海深港青年梦工场 深圳": [
+  {
+   "place_id": 237509506,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 376516134,
+   "lat": "22.5217251",
+   "lon": "113.8959013",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "前海深港青年梦工场",
+   "display_name": "前海深港青年梦工场, 前海合作区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5202212",
+    "22.5232125",
+    "113.8943114",
+    "113.8975115"
+   ]
+  }
+ ],
+ "赛格广场 深圳": [
+  {
+   "place_id": 237949890,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 64896107,
+   "lat": "22.5439704",
+   "lon": "114.0823445",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 0.44050461830476045,
+   "addresstype": "building",
+   "name": "赛格广场",
+   "display_name": "赛格广场, 1002, 华强北路, 深铁汇坊（华强北站）, 福强社区, 华强北街道, 福田区, 深圳市, 广东省, 518031, 中国",
+   "boundingbox": [
+    "22.5437201",
+    "22.5444003",
+    "114.0819729",
+    "114.0827140"
+   ]
+  },
+  {
+   "place_id": 238015475,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8602557894,
+   "lat": "22.5430223",
+   "lon": "114.0827710",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "赛格广场",
+   "display_name": "赛格广场, 深南中路, 南园社区, 南园街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5429723",
+    "22.5430723",
+    "114.0827210",
+    "114.0828210"
+   ]
+  },
+  {
+   "place_id": 237995485,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8602557893,
+   "lat": "22.5433302",
+   "lon": "114.0822303",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "赛格广场",
+   "display_name": "赛格广场, 华强路步行街, 深铁汇坊（华强北站）, 华航社区, 华强北街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5432802",
+    "22.5433802",
+    "114.0821803",
+    "114.0822803"
+   ]
+  }
+ ],
+ "智方舟 深圳 华强北": [],
+ "大运软件小镇 深圳": [
+  {
+   "place_id": 236175834,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1218976508,
+   "lat": "22.6877206",
+   "lon": "114.2253998",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "大运软件小镇",
+   "display_name": "大运软件小镇, 荷坳社区, 园山街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6848919",
+    "22.6903670",
+    "114.2234739",
+    "114.2273632"
+   ]
+  }
+ ],
+ "华强北步行街 深圳": [
+  {
+   "place_id": 237497292,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9061469964,
+   "lat": "22.5456566",
+   "lon": "114.0816792",
+   "category": "railway",
+   "type": "station",
+   "place_rank": 30,
+   "importance": 0.4140681747297726,
+   "addresstype": "railway",
+   "name": "华强北",
+   "display_name": "华强北, 华强路步行街, 深铁汇坊（华强北站）, 华航社区, 华强北街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5406566",
+    "22.5506566",
+    "114.0766792",
+    "114.0866792"
+   ]
+  },
+  {
+   "place_id": 237289300,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 4141182657,
+   "lat": "22.5456628",
+   "lon": "114.0816444",
+   "category": "railway",
+   "type": "stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "railway",
+   "name": "华强北",
+   "display_name": "华强北, 华强路步行街, 深铁汇坊（华强北站）, 华航社区, 华强北街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5456128",
+    "22.5457128",
+    "114.0815944",
+    "114.0816944"
+   ]
+  }
+ ],
+ "复兴世纪大厦 深圳": [],
+ "星河WORLD 深圳": [
+  {
+   "place_id": 235523249,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1190193573,
+   "lat": "22.6065981",
+   "lon": "114.0541740",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "星河WORLD",
+   "display_name": "星河WORLD, 1, 民乐社区, 民治街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.6052006",
+    "22.6080429",
+    "114.0530168",
+    "114.0550010"
+   ]
+  },
+  {
+   "place_id": 235526869,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1190193570,
+   "lat": "22.6049951",
+   "lon": "114.0569072",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "G栋",
+   "display_name": "G栋, 雅丽路, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6047671",
+    "22.6052232",
+    "114.0563446",
+    "114.0574697"
+   ]
+  },
+  {
+   "place_id": 235576241,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 727054448,
+   "lat": "22.6076002",
+   "lon": "114.0522419",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "C栋",
+   "display_name": "C栋, 五和大道, 民乐社区, 民治街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.6073144",
+    "22.6078257",
+    "114.0519502",
+    "114.0525335"
+   ]
+  },
+  {
+   "place_id": 236755617,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1190193568,
+   "lat": "22.6057836",
+   "lon": "114.0545302",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "B栋",
+   "display_name": "B栋, 雅星路, 南坑, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6055214",
+    "22.6060458",
+    "114.0542462",
+    "114.0548142"
+   ]
+  },
+  {
+   "place_id": 237226249,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 727054446,
+   "lat": "22.6074624",
+   "lon": "114.0545644",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "A栋",
+   "display_name": "A栋, 雅星路, 南坑, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6071853",
+    "22.6077097",
+    "114.0542704",
+    "114.0548384"
+   ]
+  }
+ ],
+ "乐荟中心 深圳 坂田": [
+  {
+   "place_id": 235530063,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1450040843,
+   "lat": "22.6427828",
+   "lon": "114.0729377",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "乐荟中心",
+   "display_name": "乐荟中心, 山塘排, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6405001",
+    "22.6450569",
+    "114.0714661",
+    "114.0751040"
+   ]
+  },
+  {
+   "place_id": 235534042,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1450040840,
+   "lat": "22.6438348",
+   "lon": "114.0719731",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "13栋",
+   "display_name": "13栋, 吉华路, 上雪竹径, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6435524",
+    "22.6444149",
+    "114.0717232",
+    "114.0725292"
+   ]
+  },
+  {
+   "place_id": 235841025,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1450040851,
+   "lat": "22.6409197",
+   "lon": "114.0737146",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "1栋",
+   "display_name": "1栋, 龙颈坳路, 山塘排, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6406934",
+    "22.6411501",
+    "114.0731726",
+    "114.0738971"
+   ]
+  },
+  {
+   "place_id": 235583534,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1450040850,
+   "lat": "22.6412093",
+   "lon": "114.0726387",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "2栋",
+   "display_name": "2栋, 龙颈坳路, 山塘排, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6408957",
+    "22.6415343",
+    "114.0725095",
+    "114.0730043"
+   ]
+  },
+  {
+   "place_id": 235535880,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1450040842,
+   "lat": "22.6425671",
+   "lon": "114.0733301",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "3栋",
+   "display_name": "3栋, 吉华路, 上雪竹径, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6423125",
+    "22.6428218",
+    "114.0730540",
+    "114.0736061"
+   ]
+  }
+ ],
+ "金荣达 深圳 坂田": [
+  {
+   "place_id": 236506801,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 717440139,
+   "lat": "22.6668694",
+   "lon": "114.0564634",
+   "category": "landuse",
+   "type": "industrial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "industrial",
+   "name": "金荣达工业园",
+   "display_name": "金荣达工业园, 新龙, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6654984",
+    "22.6681134",
+    "114.0553343",
+    "114.0581674"
+   ]
+  },
+  {
+   "place_id": 236165419,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9644821127,
+   "lat": "22.6649004",
+   "lon": "114.0563748",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "金荣达工业园",
+   "display_name": "金荣达工业园, 雪岗北路, 新龙, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6648504",
+    "22.6649504",
+    "114.0563248",
+    "114.0564248"
+   ]
+  },
+  {
+   "place_id": 235792414,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1451079931,
+   "lat": "22.6670223",
+   "lon": "114.0569714",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "1栋",
+   "display_name": "1栋, 雪岗北路, 新龙, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6667656",
+    "22.6672789",
+    "114.0566665",
+    "114.0572763"
+   ]
+  },
+  {
+   "place_id": 237276615,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1451079936,
+   "lat": "22.6671747",
+   "lon": "114.0560829",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "5栋",
+   "display_name": "5栋, 雪岗北路, 新龙, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6669180",
+    "22.6674313",
+    "114.0557781",
+    "114.0563878"
+   ]
+  },
+  {
+   "place_id": 237370603,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1451079932,
+   "lat": "22.6667184",
+   "lon": "114.0566934",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "2栋",
+   "display_name": "2栋, 雪岗北路, 新龙, 坂田街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6664618",
+    "22.6669751",
+    "114.0563886",
+    "114.0569983"
+   ]
+  }
+ ],
+ "力合科创 深圳 南山": [],
+ "π创空间 深圳": [],
+ "璞跃 深圳 罗湖": [
+  {
+   "place_id": 237212651,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1508211102,
+   "lat": "22.5830947",
+   "lon": "114.1109925",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "罗湖投资控股大厦",
+   "display_name": "罗湖投资控股大厦, 清水河一路, 清水河社区, 清水河街道, 罗湖区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5820570",
+    "22.5841422",
+    "114.1103500",
+    "114.1112995"
+   ]
+  },
+  {
+   "place_id": 237916694,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8571950197,
+   "lat": "22.5817550",
+   "lon": "114.1110698",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "罗湖控投大厦公交总站",
+   "display_name": "罗湖控投大厦公交总站, 清水河一路, 清水河社区, 清水河街道, 罗湖区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5817050",
+    "22.5818050",
+    "114.1110198",
+    "114.1111198"
+   ]
+  },
+  {
+   "place_id": 237970484,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 12981429520,
+   "lat": "22.5866742",
+   "lon": "114.1128113",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "罗湖区松源小学",
+   "display_name": "罗湖区松源小学, 文锦北路, 草埔东社区, 东晓街道, 罗湖区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5866242",
+    "22.5867242",
+    "114.1127613",
+    "114.1128613"
+   ]
+  },
+  {
+   "place_id": 237626314,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 6154963853,
+   "lat": "22.5860923",
+   "lon": "114.1132288",
+   "category": "amenity",
+   "type": "police",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "深圳市公安局 罗湖分局 东晓派出所",
+   "display_name": "深圳市公安局 罗湖分局 东晓派出所, 草埔立交桥, 草埔东社区, 东晓街道, 罗湖区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5860423",
+    "22.5861423",
+    "114.1131788",
+    "114.1132788"
+   ]
+  }
+ ],
+ "南太云创谷 深圳": [],
+ "光引粒 深圳": [
+  {
+   "place_id": 237683917,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 728214519,
+   "lat": "22.5477221",
+   "lon": "114.0072340",
+   "category": "landuse",
+   "type": "retail",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "retail",
+   "name": "印力中心",
+   "display_name": "印力中心, 69, 农园社区, 香蜜湖街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5464394",
+    "22.5487909",
+    "114.0052299",
+    "114.0090015"
+   ]
+  },
+  {
+   "place_id": 237673617,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 12442800621,
+   "lat": "22.5545074",
+   "lon": "114.0139970",
+   "category": "place",
+   "type": "square",
+   "place_rank": 26,
+   "importance": 0.05340363241016247,
+   "addresstype": "square",
+   "name": "林荫活力广场",
+   "display_name": "林荫活力广场, 农园社区, 香蜜湖街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5544574",
+    "22.5545574",
+    "114.0139470",
+    "114.0140470"
+   ]
+  },
+  {
+   "place_id": 237915030,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 13296104997,
+   "lat": "22.7776462",
+   "lon": "113.8896658",
+   "category": "shop",
+   "type": "variety_store",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "shop",
+   "name": "无印良品",
+   "display_name": "无印良品, 光明大仟里, 松白路, 马田街道, 光明区, 深圳市, 广东省, 518107, 中国",
+   "boundingbox": [
+    "22.7775962",
+    "22.7776962",
+    "113.8896158",
+    "113.8897158"
+   ]
+  }
+ ],
+ "青铜剑科技大厦 深圳": [
+  {
+   "place_id": 237005246,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 937944674,
+   "lat": "22.7347334",
+   "lon": "114.3732690",
+   "category": "landuse",
+   "type": "construction",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "construction",
+   "name": "青铜剑科技大厦",
+   "display_name": "青铜剑科技大厦, 井水龙, 龙田街道, 坪山区, 深圳市, 广东省, 518118, 中国",
+   "boundingbox": [
+    "22.7341559",
+    "22.7351910",
+    "114.3727409",
+    "114.3737911"
+   ]
+  }
+ ],
+ "天使荟 深圳 福田": [
+  {
+   "place_id": 237036133,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1432173736,
+   "lat": "22.5768761",
+   "lon": "114.0590004",
+   "category": "amenity",
+   "type": "kindergarten",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "深圳市福田区汇龙幼儿园",
+   "display_name": "深圳市福田区汇龙幼儿园, 30, 凯丰路, 孖岭社区, 梅林街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5767386",
+    "22.5770124",
+    "114.0587797",
+    "114.0592156"
+   ]
+  }
+ ],
+ "国际机器人产业园 深圳 龙岗": [],
+ "康利城 深圳 龙岗": [
+  {
+   "place_id": 237638300,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 949277639,
+   "lat": "22.6613368",
+   "lon": "114.1243842",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "康利城",
+   "display_name": "康利城, 南湾街道, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.6606573",
+    "22.6623063",
+    "114.1224824",
+    "114.1262351"
+   ]
+  }
+ ],
+ "深圳北站 深圳": [
+  {
+   "place_id": 236808549,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 5369745039,
+   "lat": "22.6120365",
+   "lon": "114.0239469",
+   "category": "railway",
+   "type": "station",
+   "place_rank": 30,
+   "importance": 0.4712657726361444,
+   "addresstype": "railway",
+   "name": "深圳北",
+   "display_name": "深圳北, 新区大道, 白石龙, 民治街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.6070365",
+    "22.6170365",
+    "114.0189469",
+    "114.0289469"
+   ]
+  },
+  {
+   "place_id": 236995521,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 5214753198,
+   "lat": "22.6129787",
+   "lon": "114.0250824",
+   "category": "railway",
+   "type": "station",
+   "place_rank": 30,
+   "importance": 0.38867939096549164,
+   "addresstype": "railway",
+   "name": "深圳北站",
+   "display_name": "深圳北站, 新区大道, 白石龙, 民治街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.6079787",
+    "22.6179787",
+    "114.0200824",
+    "114.0300824"
+   ]
+  },
+  {
+   "place_id": 237144111,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 370233869,
+   "lat": "22.6131465",
+   "lon": "114.0252465",
+   "category": "building",
+   "type": "train_station",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "深圳北站",
+   "display_name": "深圳北站, 新区大道, 白石龙, 民治街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.6123482",
+    "22.6139447",
+    "114.0244255",
+    "114.0260676"
+   ]
+  },
+  {
+   "place_id": 236984535,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9062180342,
+   "lat": "22.6135037",
+   "lon": "114.0256511",
+   "category": "railway",
+   "type": "stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "railway",
+   "name": "深圳北站",
+   "display_name": "深圳北站, 深圳北站东广场, 樟坑, 民治街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.6134537",
+    "22.6135537",
+    "114.0256011",
+    "114.0257011"
+   ]
+  },
+  {
+   "place_id": 236887291,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 5214753196,
+   "lat": "22.6130571",
+   "lon": "114.0251803",
+   "category": "railway",
+   "type": "stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "railway",
+   "name": "深圳北站",
+   "display_name": "深圳北站, 新区大道, 白石龙, 民治街道, 龙华区, 深圳市, 广东省, 518110, 中国",
+   "boundingbox": [
+    "22.6130071",
+    "22.6131071",
+    "114.0251303",
+    "114.0252303"
+   ]
+  }
+ ],
+ "星河世纪大厦 深圳 福田": [
+  {
+   "place_id": 237140171,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 345406920,
+   "lat": "22.5415460",
+   "lon": "114.0621852",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "星河世纪大厦",
+   "display_name": "星河世纪大厦, 3069, 彩田路, 岗厦社区, 福田街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5413953",
+    "22.5418281",
+    "114.0620179",
+    "114.0623502"
+   ]
+  }
+ ],
+ "神州数码国际创新中心 深圳": [
+  {
+   "place_id": 236018187,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1253833761,
+   "lat": "22.5290578",
+   "lon": "113.9669106",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "神州数码国际创新中心",
+   "display_name": "神州数码国际创新中心, 深超总社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5283174",
+    "22.5296965",
+    "113.9660038",
+    "113.9678075"
+   ]
+  }
+ ],
+ "华侨城创意文化园 深圳": [
+  {
+   "place_id": 237194590,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 741581536,
+   "lat": "22.5412214",
+   "lon": "113.9886215",
+   "category": "landuse",
+   "type": "commercial",
+   "place_rank": 24,
+   "importance": 0.08007029907682915,
+   "addresstype": "commercial",
+   "name": "华侨城创意文化园",
+   "display_name": "华侨城创意文化园, 香山街社区, 沙河街道, 南山区, 深圳市, 广东省, 518053, 中国",
+   "boundingbox": [
+    "22.5390904",
+    "22.5441404",
+    "113.9860012",
+    "113.9903657"
+   ]
+  },
+  {
+   "place_id": 237539348,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 532810269,
+   "lat": "22.5403875",
+   "lon": "113.9884976",
+   "category": "building",
+   "type": "retail",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "Loft F1",
+   "display_name": "Loft F1, 恩平街, 华侨城创意文化园, 香山街社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5400729",
+    "22.5406862",
+    "113.9877882",
+    "113.9892115"
+   ]
+  },
+  {
+   "place_id": 236000780,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 435827468,
+   "lat": "22.5425778",
+   "lon": "113.9886066",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "Loft B10",
+   "display_name": "Loft B10, 文昌街, 华侨城创意文化园, 香山街社区, 沙河街道, 南山区, 深圳市, 广东省, 518053, 中国",
+   "boundingbox": [
+    "22.5423373",
+    "22.5428182",
+    "113.9883224",
+    "113.9888907"
+   ]
+  },
+  {
+   "place_id": 237509961,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 532810274,
+   "lat": "22.5398689",
+   "lon": "113.9881523",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "Loft F3",
+   "display_name": "Loft F3, 恩平街, 华侨城创意文化园, 香山街社区, 沙河街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5396640",
+    "22.5400738",
+    "113.9878324",
+    "113.9884722"
+   ]
+  },
+  {
+   "place_id": 237255166,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 532810260,
+   "lat": "22.5417954",
+   "lon": "113.9887441",
+   "category": "building",
+   "type": "commercial",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "building",
+   "name": "Loft B1",
+   "display_name": "Loft B1, 文昌南街, 华侨城创意文化园, 香山街社区, 沙河街道, 南山区, 深圳市, 广东省, 518053, 中国",
+   "boundingbox": [
+    "22.5416596",
+    "22.5419292",
+    "113.9883771",
+    "113.9891110"
+   ]
+  }
+ ],
+ "宝安体育馆 深圳": [
+  {
+   "place_id": 237099378,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 265287342,
+   "lat": "22.5634599",
+   "lon": "113.8790059",
+   "category": "leisure",
+   "type": "sports_hall",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "leisure",
+   "name": "宝安体育馆",
+   "display_name": "宝安体育馆, 2112, 新湖路, 海裕社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5625784",
+    "22.5638965",
+    "113.8782801",
+    "113.8797153"
+   ]
+  },
+  {
+   "place_id": 237090440,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 5170102307,
+   "lat": "22.5625263",
+   "lon": "113.8774599",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "highway",
+   "name": "宝安体育馆",
+   "display_name": "宝安体育馆, 新湖路, 海裕社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5624763",
+    "22.5625763",
+    "113.8774099",
+    "113.8775099"
+   ]
+  }
+ ],
+ "京基滨河时代 深圳": [
+  {
+   "place_id": 235545671,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9608992292,
+   "lat": "22.5294665",
+   "lon": "114.0200079",
+   "category": "office",
+   "type": "company",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "office",
+   "name": "深圳市沙头下沙实业股份有限公司",
+   "display_name": "深圳市沙头下沙实业股份有限公司, 下沙大道, 京基·滨河时代广场, 下沙社区, 沙头街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5294165",
+    "22.5295165",
+    "114.0199579",
+    "114.0200579"
+   ]
+  }
+ ],
+ "大唐时代大厦 深圳": [
+  {
+   "place_id": 237408958,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 979565067,
+   "lat": "22.5229971",
+   "lon": "113.9242525",
+   "category": "railway",
+   "type": "subway",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "railway",
+   "name": "深圳地铁9号线",
+   "display_name": "深圳地铁9号线, 滨海北一街, 前海大厦, 前海合作区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5098676",
+    "22.5357953",
+    "113.8900699",
+    "113.9632263"
+   ]
+  },
+  {
+   "place_id": 236982637,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 12850441533,
+   "lat": "22.5308167",
+   "lon": "113.8943064",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "amenity",
+   "name": "深圳市前海管理局",
+   "display_name": "深圳市前海管理局, 桂湾大街, 前海大厦, 前海合作区, 南山街道, 南山区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5307667",
+    "22.5308667",
+    "113.8942564",
+    "113.8943564"
+   ]
+  },
+  {
+   "place_id": 237052177,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 6514718339,
+   "lat": "22.5095533",
+   "lon": "114.5215382",
+   "category": "tourism",
+   "type": "museum",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "tourism",
+   "name": "深圳第一花遗址陈列馆",
+   "display_name": "深圳第一花遗址陈列馆, 南西路, 西涌社区, 南澳街道, 大鹏新区, 龙岗区, 深圳市, 广东省, 518100, 中国",
+   "boundingbox": [
+    "22.5095033",
+    "22.5096033",
+    "114.5214882",
+    "114.5215882"
+   ]
+  },
+  {
+   "place_id": 236956254,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 9608992292,
+   "lat": "22.5294665",
+   "lon": "114.0200079",
+   "category": "office",
+   "type": "company",
+   "place_rank": 30,
+   "importance": 7.029907682912974e-05,
+   "addresstype": "office",
+   "name": "深圳市沙头下沙实业股份有限公司",
+   "display_name": "深圳市沙头下沙实业股份有限公司, 下沙大道, 京基·滨河时代广场, 下沙社区, 沙头街道, 福田区, 深圳市, 广东省, 518000, 中国",
+   "boundingbox": [
+    "22.5294165",
+    "22.5295165",
+    "114.0199579",
+    "114.0200579"
+   ]
+  }
+ ]
+}

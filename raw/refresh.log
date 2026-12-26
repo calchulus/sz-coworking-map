@@ -1,0 +1,18 @@
+entrances: 1594 malls: 528 food: 4058
+foot pairs: 422
+  walk batch 0 / 422
+  walk batch 40 / 422
+  walk batch 80 / 422
+  walk batch 120 / 422
+  walk batch 160 / 422
+  walk batch 200 / 422
+  walk batch 240 / 422
+  walk batch 280 / 422
+  walk batch 320 / 422
+  walk batch 360 / 422
+  walk batch 400 / 422
+driving table batches...
+  drive batch 0 / 211
+  drive batch 80 / 211
+  drive batch 160 / 211
+wrote /data/sz-coworking-map/tools/../data/osm_metrics.json spaces with metro: 211 / 211

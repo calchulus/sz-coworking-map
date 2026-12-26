@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深圳联合办公地图 · 211 个点位 / 价格 / 地铁 / 景观 / 机场·工厂·口岸距离</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --bg:#0b1220; --panel:#161f33; --panel2:#1b2740; --line:#2b3a55;
+    --txt:#e6edf7; --muted:#96a6bd; --acc:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(1200px 600px at 20% -10%,#12233f,#0b1220 60%);color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif;line-height:1.45}
+  header{padding:18px 20px 6px;max-width:1400px;margin:0 auto}
+  .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:.2px}
+  h1 small{font-size:12px;color:var(--muted);font-weight:500}
+  .sub{font-size:12.5px;color:var(--muted);margin:0;padding-right:8px}
+  .langbtn{flex:0 0 auto;background:#0f1a2e;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-weight:600}
+  .langbtn:hover{border-color:var(--acc);color:#fff}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px}
+  .stat b{font-size:15px;color:#fff;margin-right:4px}
+  .wrap{max-width:1400px;margin:0 auto;padding:8px 20px 30px}
+
+  .en-block{display:none}
+  html.en .zh-block{display:none}
+  html.en .en-block{display:block}
+  html.en span.en-block{display:inline}
+
+  .toolbar{background:rgba(11,18,32,.92);border:1px solid var(--line);border-radius:14px;padding:10px;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+  .trow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:#0f1a2e;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:220px}
+  .search input{flex:1;background:transparent;border:0;outline:none;color:var(--txt);font-size:14px}
+  .search svg{opacity:.6}
+  select{background:#0f1a2e;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 9px;font-size:12.5px;max-width:190px}
+  .tiers{display:flex;gap:6px;flex-wrap:wrap}
+  .tbtn{background:#0f1a2e;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+  .tbtn:hover{border-color:#4c6b93}
+  .tbtn.active{background:#12314a;border-color:var(--acc);color:#fff;font-weight:600}
+  .tbtn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .chk{font-size:12.5px;display:flex;gap:5px;align-items:center;cursor:pointer;background:#0f1a2e;border:1px solid var(--line);border-radius:10px;padding:7px 10px;white-space:nowrap}
+  .chk input{accent-color:var(--acc);margin:0}
+  .btn{background:#0f1a2e;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:7px 10px;font-size:12.5px;cursor:pointer}
+  .btn:hover{color:#fff;border-color:#4c6b93}
+
+  .main{display:grid;grid-template-columns:420px 1fr;gap:14px;align-items:start}
+  .list{max-height:80vh;overflow:auto;padding-right:4px}
+  .list::-webkit-scrollbar{width:8px}.list::-webkit-scrollbar-thumb{background:#2c3f5e;border-radius:8px}
+  .count{font-size:12px;color:var(--muted);margin:0 0 8px 2px}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:12px;padding:10px 12px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,transform .1s}
+  .card:hover{border-color:#4c6b93;transform:translateY(-1px)}
+  .card.active{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+  .card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .brandtag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;color:#0b1220}
+  .dist{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .vbadge{font-size:10.5px;color:#fcd34d;background:#3b2f14;border:1px solid #6b531f;border-radius:999px;padding:0 7px}
+  .card h3{font-size:14.5px;margin:6px 0 4px}
+  .card h3 .fl{font-size:11px;color:var(--muted);font-weight:500;border:1px solid var(--line);border-radius:5px;padding:0 4px;vertical-align:1px}
+  .metro{font-size:12.5px;color:#cfe6ff}
+  .metro b{color:#fff}
+  .metro .exit{background:#12314a;border-radius:5px;padding:0 5px;font-size:11px}
+  .walk{color:#86efac;font-weight:600;margin-left:4px}
+  .pricerow{font-size:12.5px;color:#fde68a;margin-top:4px}
+  .distrow,.amrow{font-size:11.5px;color:#c8d6e8;margin-top:5px;display:flex;flex-wrap:wrap;gap:2px 10px}
+  .distrow span,.amrow span{white-space:nowrap}
+  .amrow{color:var(--muted)}
+  .tagrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .tag{font-size:10.5px;color:#9fc3e8;background:#12233f;border:1px solid #23395a;border-radius:5px;padding:0 5px}
+  .note2{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .addr{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .estflag{font-size:10.5px;color:#fbbf24;border:1px solid #5b4a1f;border-radius:5px;padding:0 5px;margin-left:4px}
+  .empty{color:var(--muted);font-size:13px;padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+
+  .mapcol{position:sticky;top:12px}
+  #map{height:74vh;min-height:420px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0e1729}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .sw{width:11px;height:11px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .note{font-size:11.5px;color:var(--muted);margin-top:8px}
+  .leaflet-popup-content{font-size:13px;line-height:1.55}
+  .leaflet-popup-content b{font-size:14px}
+  .pop-m{color:#0b4f6c}
+  .fallback-svg{width:100%;height:100%}
+  .fb-dot{cursor:pointer}
+
+  details.cmp{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 14px}
+  details.cmp summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:600}
+  .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;padding-bottom:14px}
+  .bcard{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel2);font-size:12.5px}
+  .bcard h4{margin:0 0 6px;font-size:13.5px;display:flex;align-items:center;gap:6px}
+  .bcard .meta{color:var(--muted);font-size:11.5px;margin-top:6px}
+  .bcard b{color:#fff}
+  .gapbox{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel2);font-size:12.5px;color:var(--muted)}
+  .gapbox b{color:var(--txt)}
+  .gapbox code{background:#0f1a2e;border:1px solid var(--line);border-radius:5px;padding:0 4px;font-size:11.5px;color:#bcd3ee}
+  .guide-row{border-top:1px dashed var(--line);padding:10px 0}
+  .guide-row:first-child{border-top:0}
+  .gneed{font-size:13px;color:var(--txt);font-weight:600}
+  .gwhy{font-size:11.5px;color:var(--muted);margin:3px 0 5px}
+  .gpicks{display:flex;flex-wrap:wrap;gap:5px}
+  .pick{font-size:11.5px;color:#bfe3ff;background:#12233f;border:1px solid #27435f;border-radius:999px;padding:2px 9px;cursor:pointer}
+  .pick:hover{border-color:var(--acc);color:#fff}
+  .pick.more{color:#fff;border-color:#3b6f9c;background:#153a58}
+  .srclist{columns:2;column-gap:18px;font-size:11.5px;margin:6px 0 0;padding-left:16px}
+  .srclist a{color:#8ec5ff;text-decoration:none}
+  .srclist a:hover{text-decoration:underline}
+  @media(max-width:900px){
+    .main{grid-template-columns:1fr}
+    .mapcol{position:static}
+    #map{height:60vh}
+    .list{max-height:none}
+    .srclist{columns:1}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>
+      <span class="zh-block">深圳联合办公地图</span><span class="en-block">Shenzhen Coworking Map</span>
+      <small><span class="zh-block">Shenzhen coworking — 价格 / 地铁出口 / 景观 / 商场·餐饮 / 机场·工厂·口岸</span><span class="en-block">price / metro exit / views / malls·food / airport·factories·ports</span></small>
+    </h1>
+    <button class="langbtn" id="lang" title="切换语言 / Switch language">EN</button>
+  </div>
+  <p class="sub">
+    <span class="zh-block">创富港 127 家 + WeWork / Regus / Spaces / 德事 TEC / 优客工场 / BEEPLUS / OPC 一人公司社区 / 创客孵化 / 本地空间，共 211 个点位。按地铁步行距离、预算、景观、硬件工作场景筛选；搜索名称、品牌、区、地铁站、线路、写字楼。</span>
+    <span class="en-block">Chuangfugang 127 + WeWork / Regus / Spaces / TEC / Ucommune / BEEPLUS / OPC solo-company communities / maker spaces / local operators — 211 spaces. Filter by metro walk, budget, views and hardware work scenario; search name, brand, district, metro station, line or building.</span>
+  </p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="trow">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9fb3cc" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" type="text" data-en-ph="Search name / brand / metro station / exit / district / line / tag…" placeholder="搜索名称 / 品牌 / 地铁站 / 出口 / 区 / 线路 / 标签…">
+      </div>
+      <div class="tiers" id="tiers">
+        <button class="tbtn active" data-tier="0" data-en="All">全部</button>
+        <button class="tbtn" data-tier="1" data-en="★★★ ≤350m">★★★ ≤350m</button>
+        <button class="tbtn" data-tier="2" data-en="★★ 350–550m">★★ 350–550m</button>
+        <button class="tbtn" data-tier="3" data-en="★ 550m+">★ 550m+</button>
+        <button class="tbtn" data-tier="4" data-en="Walk est.">步距估算</button>
+      </div>
+    </div>
+    <div class="trow">
+      <select id="brand"><option value="">全部品牌 / 类型</option></select>
+      <select id="district"><option value="">全部区域</option></select>
+      <select id="line"><option value="">全部线路</option></select>
+      <select id="budget">
+        <option value="" data-en="All rent levels">全部租金</option>
+        <option value="800" data-en="≤ ¥800 /person/mo">≤ ¥800 /人/月</option>
+        <option value="1500" data-en="≤ ¥1,500 /person/mo">≤ ¥1,500 /人/月</option>
+        <option value="priced" data-en="Has a monthly price">有月租数字</option>
+        <option value="policy" data-en="Policy / free rent">政策 / 免租型</option>
+      </select>
+      <select id="view">
+        <option value="" data-en="Any view">景观不限</option>
+        <option value="2" data-en="Views ★★+ (high floor / sea)">景观 ★★+（高层/海景）</option>
+        <option value="1" data-en="Has high floor / view potential">有高层 / 景观潜力</option>
+      </select>
+      <select id="sort">
+        <option value="" data-en="Sort: metro + views">排序：地铁近 + 景观</option>
+        <option value="price" data-en="Rent low → high">租金低 → 高</option>
+        <option value="air" data-en="Nearest airport">离机场近</option>
+        <option value="factory" data-en="Nearest factories">离工厂近</option>
+        <option value="hqb" data-en="Nearest Huaqiangbei">离华强北近</option>
+        <option value="port" data-en="Nearest port">离口岸近</option>
+        <option value="mall" data-en="Nearest mall">离商场近</option>
+        <option value="food" data-en="Most restaurants nearby">周边餐饮多</option>
+        <option value="view" data-en="Best views first">景观优先</option>
+        <option value="walk" data-en="Shortest metro walk">地铁步行最短</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="proto"> <span data-en="Prototype / pilot">可打样 / 中试</span></label>
+      <button class="btn" id="reset" data-en="Reset">重置</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div>
+      <div class="count" id="count"></div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="mapcol">
+      <div style="position:relative"><div id="map"></div></div>
+      <div class="legend" id="legend"></div>
+      <p class="note">
+        <span class="zh-block">ⓘ 地铁：以 OSM 全市 1,594 个可用出入口为候选，按 OSRM 步行路网取最近出口（不是直线最近）；标“估”= 坐标只到园区/街道级或路线异常，按直线 ×1.3 推算。商场/餐饮为 OpenStreetMap 计数（下限）。驾车距离/时间为 OSRM 自由流估算，不含拥堵。价格为公开挂牌/起价，实际以门店报价为准。</span>
+        <span class="en-block">ⓘ Metro: OSM's 1,594 usable Shenzhen entrances are the candidates, and the nearest exit is chosen by OSRM walking network (not straight-line nearest). “est.” = the coordinate only reaches park/street level or the route looked implausible, so distance is straight-line ×1.3. Malls and restaurants are OpenStreetMap counts (lower bounds). Driving distance/time is OSRM free-flow, no congestion. Prices are public list/starting prices; confirm with the operator.</span>
+      </p>
+
+      <details class="cmp" open>
+        <summary><span class="zh-block">品牌对比 &amp; 覆盖缺口（点击展开/收起）</span><span class="en-block">Brand comparison &amp; coverage gaps (click to expand)</span></summary>
+        <div class="brands" id="brands"></div>
+        <div class="gapbox" id="gaps"></div>
+      </details>
+
+      <details class="cmp" open>
+        <summary><span class="zh-block">按硬件工作需求选点（点击名称直接筛选）</span><span class="en-block">Pick by hardware work need (click a name to filter)</span></summary>
+        <div id="guide"></div>
+      </details>
+
+      <details class="cmp">
+        <summary><span class="zh-block">价格口径 &amp; 数据注意事项</span><span class="en-block">Price basis &amp; data caveats</span></summary>
+        <div class="gapbox">
+          <div class="zh-block">
+            <b>1. 价格口径</b>：月租统一写“元/人/月”；Regus 官网按“元/人/天、24 个月起租”挂牌，页面按 ×21 天折算月价，短租实际更高；“询价”不填数字，不参与租金筛选；“政策 / 免租型”（OPC、孵化器）多为 0 元或减免价+资质审核，月价按 0 计，仅用于“政策/免租型”筛选。<br>
+            <b>2. 创富港价格是估算</b>：官网不逐店公开租金，页面按城区给起价（福田 / 南山 / 罗湖 ¥800 起，龙岗 / 宝安 / 龙华 / 盐田 ¥500 起；品牌公开起价 ¥500、1 人间 ¥1,080 起、日租 ¥50 起），标“估”，下单前电话核实。<br>
+            <b>3. 优客工场是渠道目录价</b>：17 家来自第三方渠道页面（kbgok），非官方实时价，可能滞后。<br>
+            <b>4. 地铁步行</b>：178 家为 OSRM <code>routed-foot</code> 路线距离，33 家为直线 ×1.3 估算（坐标只到园区/街道，或路线绕行 >2.6× 直线）；“≈ xxx m（估）”与“~xxx m”区别即在此。<br>
+            <b>5. 商场 / 餐饮是下限</b>：OSM 只收录 <code>shop=mall|department_store</code>（528 个）与 <code>amenity=restaurant|cafe|fast_food</code>（4,058 个），小商业体、地下街、外卖档口未计，实际通常更多。<br>
+            <b>6. 驾车</b>：OSRM 免费实例为自由流时间，不含拥堵；机场取 T3 航站楼；“工厂”取 7 个参考点中最快的（坂田华为、富士康龙华、宝安福永·沙井、龙华观澜·大浪、坪山比亚迪、东莞长安、东莞松山湖）；“口岸”取福田 / 深圳湾 / 罗湖口岸与蛇口邮轮中心最近的一个。<br>
+            <b>7. 景观分级</b>：★★★ = 明确地标/超高区（平安 IFC 85F、地王、春笋、后海超高层、前海世茂 58F、梧桐岛海景等）；★★ = 有高层/海景描述；★ = 楼宇/楼层景观潜力（仅按楼宇高度与位置推断，无实拍确认）。朝向、遮挡、租户位置都会影响，仅作初筛。<br>
+            <b>8. 覆盖边界</b>：只收有官网 / 政府稿 / 公开目录可查的连锁品牌、OPC 社区与创客空间，纯本地小运营商未穷尽（行业统计深圳联合办公项目 &gt;200 个，2025-05）；OPC 名录与政策 2025–2026 年仍在变动，去前核实。<br>
+            <b>9. 坐标</b>：创富港 128 条官网坐标（百度 BD09）换算到 WGS84，误差 ±100–200m；其中“佳和大厦 21 楼”“光大银行大厦”官网页坐标明显错误，已人工修正。其余 84 条经 Nominatim + Overpass 楼宇名核对，仍存 9 条街道级、9 条园区级近似（卡片标“坐标估”）。
+          </div>
+          <div class="en-block">
+            <b>1. Price basis</b>: monthly rents are “per person per month”. Regus lists “per person per day, 24-month minimum”; the app converts at ×21 days — short stays cost more. “Enquire” carries no number and is excluded from rent filters. “Policy / free rent” (OPC, incubators) are usually ¥0 or subsidised plus an eligibility review; they count as 0 and appear only under the “Policy / free rent” filter.<br>
+            <b>2. Chuangfugang prices are estimates</b>: the site does not publish per-centre rent, so the app assigns district starting prices (Futian / Nanshan / Luohu from ¥800; Longgang / Bao'an / Longhua / Yantian from ¥500; brand reference: from ¥500, 1-person room from ¥1,080, day desk from ¥50) and flags them “est.”. Call before ordering.<br>
+            <b>3. Ucommune prices are third-party directory prices</b>: the 17 entries come from a channel page (kbgok), not official live rates, and may lag.<br>
+            <b>4. Metro walking</b>: 178 spaces use OSRM <code>routed-foot</code> route distance; 33 use straight-line ×1.3 (coordinates only reach park/street level, or the route detours &gt;2.6× straight). That is the difference between “≈ xxx m (est.)” and “~xxx m”.<br>
+            <b>5. Malls / restaurants are lower bounds</b>: OSM only has <code>shop=mall|department_store</code> (528) and <code>amenity=restaurant|cafe|fast_food</code> (4,058) — small arcades, basement streets and delivery kitchens are not counted, so reality is usually higher.<br>
+            <b>6. Driving</b>: OSRM's free instance returns free-flow times (no congestion). Airport = T3 terminal. “Factory” = the fastest of 7 reference points (Huawei Bantian, Foxconn Longhua, Bao'an Fuyong·Shajing, Longhua Guanlan·Dalang, BYD Pingshan, Dongguan Chang'an, Dongguan Songshan Lake). “Port” = the nearest of Futian / Shenzhen Bay / Luohu ports and Shekou Cruise Center.<br>
+            <b>7. View grading</b>: ★★★ = explicit landmark / super-high-rise (Ping An IFC 85F, Diwang, Spring Bamboo, Houhai towers, Qianhai Shimao 58F, Wutong Island sea view…); ★★ = high-floor / sea-view description; ★ = building/floor potential only (inferred from height and location, no photo check). Orientation, blockage and the actual unit all matter — screening only.<br>
+            <b>8. Coverage limits</b>: only chain brands, OPC communities and maker spaces with official sites, government releases or public directories; small local operators are not exhausted (industry counts &gt;200 coworking projects in Shenzhen, 2025-05). OPC lists and policies kept changing through 2025–2026 — verify before visiting.<br>
+            <b>9. Coordinates</b>: Chuangfugang's 128 official coords (Baidu BD09) are converted to WGS84, ±100–200 m. Two obvious official-site errors (“Jiahe Building 21F”, “Everbright Bank Building”) were hand-fixed. The other 84 entries were checked against OSM building names via Nominatim + Overpass; 9 remain street-level and 9 park-level approximations (card badge “coord est.”).
+          </div>
+        </div>
+      </details>
+
+      <details class="cmp">
+        <summary><span class="zh-block">数据来源 &amp; 抓取 / 复核方法</span><span class="en-block">Sources &amp; scrape / verification method</span></summary>
+        <div class="gapbox">
+          <div class="zh-block">
+            <b>抓取流程</b>（全部脚本在 repo 的 <code>tools/</code>）：<code>scrape_chuangfugang.py</code> 抓 128 条创富港门店（含 BD09 坐标）→ <code>geocode.py</code> 用 Nominatim 查地址（缓存）并人工修正 → <code>build_dataset.py</code> 合并 84 条人工整理条目、BD09→WGS84、区界归属（OSM admin_level=6）、景观打分 → <code>refresh_osm.py</code> 取地铁出入口 / 商场 / 餐饮、OSRM 步行与驾车矩阵 → <code>translate_dataset.py</code> 生成英文 → <code>build_html.py</code> 内联数据生成单文件 <code>index.html</code>。<br>
+            <b>地铁</b>：Overpass 取深圳 396 个站体（353 个站名）、1,613 个 <code>railway=subway_entrance</code>（1,594 个能归属到站），站点归属 ≤550m、出口号取 <code>ref</code>，线路取 <code>route=subway</code> 关系。<br>
+            <b>路网</b>：步行 <code>routing.openstreetmap.de/routed-foot</code>（table 批量 40 点），驾车 <code>router.project-osrm.org</code> driving table（批量 80 点）。<b>注意</b>：<code>router.project-osrm.org</code> 的 foot profile 实际按驾车速度返回，已弃用。<br>
+            <b>数据许可</b>：© OpenStreetMap contributors (ODbL)；路网 © OSRM；Leaflet 地图瓦片 © OpenStreetMap。<br>
+            <b>主要来源</b>：
+            <ul class="srclist">
+              <li><a href="https://www.bzsns.com.cn/space/office_service/city_id/202.html" target="_blank" rel="noopener">创富港官网 · 深圳 128 家门店</a></li>
+              <li><a href="https://www.wework.cn/zh-CN/city/shenzhen/" target="_blank" rel="noopener">WeWork 官网 · 深圳</a></li>
+              <li><a href="https://www.regus.cn/coworking-space/china/%E6%B7%B1%E5%9C%B3" target="_blank" rel="noopener">Regus 官网 · 深圳</a></li>
+              <li><a href="https://www.spacesworks.com/zh/cn/601" target="_blank" rel="noopener">Spaces 官网</a></li>
+              <li><a href="https://www.executivecentre.com/zh-hk/office-space/gem-tower/" target="_blank" rel="noopener">德事 TEC · 春笋</a></li>
+              <li><a href="https://www.tecoffices.com/shenzhen/gem.html" target="_blank" rel="noopener">德事 TEC · 深圳</a></li>
+              <li><a href="https://youkegongchang.kbgok.com/s10" target="_blank" rel="noopener">优客工场 深圳网点（kbgok）</a></li>
+              <li><a href="https://www.beeplus.com/" target="_blank" rel="noopener">BEEPLUS 官网</a></li>
+              <li><a href="https://www.chaihuo.org/" target="_blank" rel="noopener">柴火创客空间</a></li>
+              <li><a href="https://www.innoxsz.com/explore-innox" target="_blank" rel="noopener">深圳科创学院 · 创速工坊</a></li>
+              <li><a href="http://www.szft.gov.cn/" target="_blank" rel="noopener">福田区政府 · 华强北 OPC 报道</a></li>
+              <li><a href="http://www.lg.gov.cn/" target="_blank" rel="noopener">龙岗区政府 · 坂田 OPC 报道</a></li>
+              <li><a href="http://www.szgm.gov.cn/" target="_blank" rel="noopener">光明区政府 · OPC 社区</a></li>
+              <li><a href="http://www.szns.gov.cn/" target="_blank" rel="noopener">南山区政府 · 模力营</a></li>
+              <li><a href="https://opc.baidu.com/cities" target="_blank" rel="noopener">百度 OPC 地图</a></li>
+              <li><a href="https://workin.space/zh/china/shenzhen" target="_blank" rel="noopener">workin.space · 深圳</a></li>
+            </ul>
+          </div>
+          <div class="en-block">
+            <b>Pipeline</b> (all scripts in <code>tools/</code>): <code>scrape_chuangfugang.py</code> scrapes 128 Chuangfugang centres (with BD09 coords) → <code>geocode.py</code> geocodes addresses via Nominatim (cached) with manual fixes → <code>build_dataset.py</code> merges 84 hand-curated rows, converts BD09→WGS84, assigns districts (OSM admin_level=6) and grades views → <code>refresh_osm.py</code> pulls metro entrances / malls / restaurants and OSRM walk &amp; drive matrices → <code>translate_dataset.py</code> builds the English text → <code>build_html.py</code> inlines everything into one <code>index.html</code>.<br>
+            <b>Metro</b>: Overpass returns 396 station records (353 names) and 1,613 <code>railway=subway_entrance</code> nodes (1,594 match a station). Entrances belong to the nearest station ≤550 m, exit letter comes from <code>ref</code>, lines come from <code>route=subway</code> relations.<br>
+            <b>Routing</b>: walking via <code>routing.openstreetmap.de/routed-foot</code> (table batches of 40); driving via <code>router.project-osrm.org</code> driving table (batches of 80). <b>Note</b>: <code>router.project-osrm.org</code>'s foot profile actually returns driving speeds and is not used.<br>
+            <b>Licences</b>: © OpenStreetMap contributors (ODbL); routing © OSRM; Leaflet tiles © OpenStreetMap.<br>
+            <b>Main sources</b>:
+            <ul class="srclist">
+              <li><a href="https://www.bzsns.com.cn/space/office_service/city_id/202.html" target="_blank" rel="noopener">Chuangfugang official · 128 Shenzhen centres</a></li>
+              <li><a href="https://www.wework.cn/zh-CN/city/shenzhen/" target="_blank" rel="noopener">WeWork official · Shenzhen</a></li>
+              <li><a href="https://www.regus.cn/coworking-space/china/%E6%B7%B1%E5%9C%B3" target="_blank" rel="noopener">Regus official · Shenzhen</a></li>
+              <li><a href="https://www.spacesworks.com/zh/cn/601" target="_blank" rel="noopener">Spaces official</a></li>
+              <li><a href="https://www.executivecentre.com/zh-hk/office-space/gem-tower/" target="_blank" rel="noopener">TEC · China Resources Tower</a></li>
+              <li><a href="https://www.tecoffices.com/shenzhen/gem.html" target="_blank" rel="noopener">TEC · Shenzhen</a></li>
+              <li><a href="https://youkegongchang.kbgok.com/s10" target="_blank" rel="noopener">Ucommune Shenzhen locations (kbgok)</a></li>
+              <li><a href="https://www.beeplus.com/" target="_blank" rel="noopener">BEEPLUS official</a></li>
+              <li><a href="https://www.chaihuo.org/" target="_blank" rel="noopener">Chaihuo Makerspace</a></li>
+              <li><a href="https://www.innoxsz.com/explore-innox" target="_blank" rel="noopener">Innox · Chuangsu Workshop</a></li>
+              <li><a href="http://www.szft.gov.cn/" target="_blank" rel="noopener">Futian district gov · Huaqiangbei OPC</a></li>
+              <li><a href="http://www.lg.gov.cn/" target="_blank" rel="noopener">Longgang district gov · Bantian OPC</a></li>
+              <li><a href="http://www.szgm.gov.cn/" target="_blank" rel="noopener">Guangming district gov · OPC</a></li>
+              <li><a href="http://www.szns.gov.cn/" target="_blank" rel="noopener">Nanshan district gov · Moliying</a></li>
+              <li><a href="https://opc.baidu.com/cities" target="_blank" rel="noopener">Baidu OPC map</a></li>
+              <li><a href="https://workin.space/zh/china/shenzhen" target="_blank" rel="noopener">workin.space · Shenzhen</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="window.__leafletFailed=true"></script>
+<script>
+/* ===== BRANDS ===== */
+const BCOLOR = {
+  "WeWork":"#ff5a5f","Regus":"#3b82f6","Spaces":"#2bb3a3","TEC":"#d4a24c","Ucommune":"#f59e0b",
+  "BEEPLUS":"#10b981","创富港":"#e05a47","OPC":"#a78bfa","创客/孵化":"#38bdf8","本地/其他":"#94a3b8"
+};
+const BRAND_ORDER = ["WeWork","Regus","Spaces","TEC","Ucommune","BEEPLUS","创富港","OPC","创客/孵化","本地/其他"];
+const BRAND_EN = {"WeWork":"WeWork","Regus":"Regus","Spaces":"Spaces","TEC":"TEC","Ucommune":"Ucommune","BEEPLUS":"BEEPLUS","创富港":"Chuangfugang","OPC":"OPC community","创客/孵化":"Maker / incubator","本地/其他":"Local / other"};
+const DISTRICT_EN = {"南山":"Nanshan","福田":"Futian","罗湖":"Luohu","宝安":"Bao'an","龙华":"Longhua","龙岗":"Longgang","盐田":"Yantian","光明":"Guangming","坪山":"Pingshan","大鹏":"Dapeng"};
+const FAC_EN = {"坂田华为":"Huawei Bantian","坪山比亚迪":"BYD Pingshan","宝安福永·沙井":"Bao'an Fuyong/Shajing","富士康龙华":"Foxconn Longhua","龙华观澜·大浪":"Longhua Guanlan/Dalang"};
+const PORT_EN = {"深圳湾口岸":"Shenzhen Bay Port","福田口岸":"Futian Port","罗湖口岸":"Luohu Port","蛇口邮轮中心":"Shekou Cruise Center"};
+const VIEW_UNIT = {zh:"家", en:"spaces"};
+
+const BRAND_INFO = [
+  {b:"WeWork",
+   price:"固定 / 专属工位 ¥2,000–2,742 人/月（官网）", price_en:"Fixed / dedicated desk ¥2,000–2,742 per person/month (official)",
+   lease:"月付为主，押金按官网", lease_en:"Monthly billing; deposit per official site",
+   note:"5 家：TCL 大厦（高新园）、康佳研发大厦、威新软件科技园、华润置地大厦 D 座（后海）、深业上城 Loft（福田）。科技园/后海科技团队主场，硬件公司客户多。",
+   note_en:"5 spaces: TCL Building (Hi-Tech Park), Konka R&D Building, WeWork Software Science Park, China Resources Land Tower D (Houhai), UpperHills Loft (Futian). Home turf for Nanshan tech teams, lots of hardware clients."},
+  {b:"Regus",
+   price:"挂牌 ¥30–110 /人/天 ≈ ¥630–2,310 /人/月（8 家询价）", price_en:"List ¥30–110 /person/day ≈ ¥630–2,310 /person/month (8 enquire)",
+   lease:"挂牌价按 24 个月起租折算，短租更贵", lease_en:"List price assumes 24-month term; short stays cost more",
+   note:"22 家，覆盖最广的国际品牌：福田 CBD（平安 IFC 85F、时代金融、安联、NEO）、南山（中洲 SCC、天利中央、永新汇、前海世茂 58F）、罗湖（地王、深润、新材料）、宝安（梧桐岛、大悦城、前海 HOP、泰华梧桐中心）、龙华（华阳中心）。¥30–40/天的创维、梧桐岛、大悦城、侨城坊适合短期出差。",
+   note_en:"22 spaces — widest coverage of any international brand: Futian CBD (Ping An IFC 85F, Times Financial Center, Allianz, NEO), Nanshan (SCC, Tianli Central, Yongxinhui, Qianhai Shimao 58F), Luohu (Diwang, Shenrun, Xincailiao), Bao'an (Wutong Island, Dayuecheng, Qianhai HOP, Taihua Wutong Center), Longhua (Huayang Center). Day desks at ¥30–40 (Skyworth, Wutong Island, Dayuecheng, Q Plex) suit short trips."},
+  {b:"Spaces",
+   price:"询价（IWG 旗下，与 Regus 同楼或同区）", price_en:"Enquire (IWG brand, co-located with Regus)",
+   lease:"询价", lease_en:"Enquire",
+   note:"3 家：安联中心（福田）、侨城坊 Q Plex（南山）、泰华梧桐中心（宝安）。与 Regus 同属 IWG，会员权益互通，设计感更强、活动更多。",
+   note_en:"3 spaces: Allianz Center (Futian), Q Plex (Nanshan), Taihua Wutong Center (Bao'an). IWG sister brand to Regus with shared membership; stronger design and more events."},
+  {b:"TEC",
+   price:"¥2,000–3,966 人/月；1 人独立间 ¥3,000–5,000/月", price_en:"¥2,000–3,966 /person/month; 1-person suite ¥3,000–5,000/month",
+   lease:"押 1 付 3", lease_en:"1-month deposit, 3 months upfront",
+   note:"3 家：中国华润大厦（春笋，¥2,500–3,000，33F+ 深圳湾海景）、深圳湾钻石塔（¥2,000–2,125）、嘉里建设广场（¥3,000–3,966）。高端商务、接待客户首选。",
+   note_en:"3 spaces: China Resources Tower (Spring Bamboo, ¥2,500–3,000, 33F+ Shenzhen Bay view), Shenzhen Bay Diamond Tower (¥2,000–2,125), Kerry Plaza (¥3,000–3,966). Top-end choice for client meetings."},
+  {b:"Ucommune",
+   price:"¥400–2,200 人/月（渠道目录价，需核实）", price_en:"¥400–2,200 /person/month (third-party directory, verify)",
+   lease:"按月，押金按门店", lease_en:"Monthly; deposit per site",
+   note:"17 家：南山 11、福田 3、龙岗 2、龙华 1、盐田 1。低价档（松禾·深圳湾创业广场/锦绣科学园 ¥400、蜂巢 ¥500、中兴工业城 ¥544、嘉鸿泰/数码/中钢/东部华侨城 ¥600）与高端档（阿里云大厦 ¥2,000、新华保险 ¥2,200）并存。",
+   note_en:"17 spaces: Nanshan 11, Futian 3, Longgang 2, Longhua 1, Yantian 1. Low end (Songhe · Shenzhen Bay / Jinxiu Science Park ¥400, Fengchao ¥500, Zhongxing Industrial City ¥544, Jiahongtai / Shuma / Zhonggang / OCT East ¥600) sits next to high end (Alibaba Cloud ¥2,000, New China Life ¥2,200)."},
+  {b:"BEEPLUS",
+   price:"¥800–940 人/月起（官网）；3 家询价", price_en:"From ¥800–940 /person/month (official); 3 enquire",
+   lease:"按月，押金按官网", lease_en:"Monthly; deposit per official site",
+   note:"5 家：G&G 中心（蛇口，¥800 起）、深业金融基地（科技园，¥940 起）、湾区数字技术创新中心、City+ 深业泰然中心（车公庙）、深业新场（坂田）。大堂/社交空间做得好，适合要形象展示的团队。",
+   note_en:"5 spaces: G&G Center (Shekou, from ¥800), Shum Yip Financial Base (Hi-Tech Park, from ¥940), Bay Area Digital Tech Innovation Center, City+ Shum Yip Tairan (Chegongmiao), Shum Yip Xinchang (Bantian). Strong lobby and social spaces — good for teams that want a front-of-house image."},
+  {b:"创富港",
+   price:"¥500–800 起 /人/月（估算；1 人间 ¥1,080 起，日租 ¥50 起）", price_en:"From ¥500–800 /person/month (est.; 1-person room from ¥1,080, day desk from ¥50)",
+   lease:"1 个月起，月付为主", lease_en:"From 1 month, monthly billing",
+   note:"127 家，密度最高：福田 44、南山 29、龙岗 20、罗湖 12、宝安 12、龙华 9、盐田 1，基本贴着地铁站（69 家出站 ≤350m 中过半为创富港）。官网不逐店报价，页面按城区估算，去前电话核实。",
+   note_en:"127 spaces, densest network: Futian 44, Nanshan 29, Longgang 20, Luohu 12, Bao'an 12, Longhua 9, Yantian 1 — almost all right by a metro exit (most of the 69 entries ≤350 m are Chuangfugang). No per-centre public rent; the app uses district estimates — call before viewing."},
+  {b:"OPC",
+   price:"多数免租 / 补贴或 ¥1,000 月以内（政策型）", price_en:"Mostly free rent / subsidy or ≤ ¥1,000/month (policy)",
+   lease:"按政策年限审核，需企业注册/资质", lease_en:"Term per policy, company registration / eligibility review",
+   note:"16 个人工智能/一人公司社区：福田华强北（首批 12 基地 + 复兴世纪大厦约 1 万㎡在建）、南山模力营（2 年免租）、罗湖 π创/璞跃、光明南太云创谷（12 个月租金+水电全免）/光引粒（最高 3 年免租）、龙岗坂田星河WORLD/天安云谷/乐荟（1–3 年）/金荣达/康利城（半年）/国际机器人产业园、坪山 AI 未来营、福田天使荟（市场价 3 折）、龙华深圳北站港澳青创。",
+   note_en:"16 AI / solo-company communities: Futian Huaqiangbei (first 12 bases + the ~10,000 m² Fuxing Century building under construction), Nanshan Moliying (2 years free), Luohu πChuang / Plug and Play, Guangming Nantai Yunchuanggu (12 months rent + utilities free) / Guangyinli (up to 3 years), Longgang Bantian Xinghe WORLD / Tian'an Cloud Park / Yuehui (1–3 years) / Jinrongda / Kangli City (6 months) / International Robotics Park, Pingshan AI Future Camp, Futian Tianshihui (30% of market rent), Longhua Shenzhen North Station HK/Macau youth base."},
+  {b:"创客/孵化",
+   price:"柴火 ¥1,500/月；其余项目制 / 政策价", price_en:"Chaihuo ¥1,500/month; others project / policy based",
+   lease:"会员 / 项目制", lease_en:"Membership / project based",
+   note:"6 家：柴火创客空间（3D 打印/贴片机/CNC）、深圳科创学院·创速工坊（手板/NPI 柔性产线）、前海深港青年梦工场、赛格众创空间、智方舟（CEC，原型打样）、大公坊 iMakerbase（AI 硬件 OPC Hub）。适合打样、小批量、找供应链。",
+   note_en:"6 spaces: Chaihuo Makerspace (3D printing / SMT / CNC), Innox · Chuangsu Workshop (hand samples / NPI flex line), Qianhai Shenzhen–HK Youth Dream Factory, SEG Makerspace, Zhifangzhou (CEC, prototyping), iMakerbase (AI hardware OPC hub). Good for prototyping, small batches and sourcing."},
+  {b:"本地/其他",
+   price:"¥936–1,730 或询价", price_en:"¥936–1,730 or enquire",
+   lease:"按门店", lease_en:"Per site",
+   note:"7 家：企创·星河世纪（¥936）、TEAM PLACE·神州数码（¥1,730）、源创空间·华侨城创意园、众里·宝体、意领·京基滨河时代、溢空间·深圳湾科技生态园、星火空间·大唐时代（龙华清湖，近富士康）。",
+   note_en:"7 spaces: Qichuang · Xinghe Century (¥936), TEAM PLACE · Digital China (¥1,730), Yuanchuang · OCT Loft, Zhongli · Baoti, Yiling · Kingkey Binhe Times, Yikong · Shenzhen Bay Eco-Tech Park, Xinghuo · Datang Times (Longhua Qinghu, near Foxconn)."}
+];
+
+const GAPS = {
+  zh:`<b>覆盖密度</b>：南山 66 · 福田 63 · 龙岗 29 · 宝安 18 · 罗湖 17 · 龙华 13 · 盐田 2 · 光明 2 · 坪山 1，<b>大鹏 0</b>。211 个点位里 127 个是创富港，连锁品牌真正重叠可比的只有南山科技园–后海、福田 CBD/华强北、罗湖地王–国贸、宝安西乡–梧桐岛、龙华民治–清湖、坂田这几片。<br>
+    <b>稀疏区</b>：<b>光明</b>（南太云创谷、光引粒，均为 OPC/政策型）、<b>坪山</b>（仅坪山 AI 未来营）、<b>盐田</b>（创富港 1 + 优客工场东部华侨城 · 天麓，园区级坐标）、<b>大鹏</b> 无。想在这些区设点，基本只能靠 OPC/园区招商或本地小运营商。<br>
+    <b>罗湖 17 家</b>里 12 家是创富港（地王/国贸/东门老写字楼），其余为 Regus 地王/新材料/深润、π创、璞跃；<b>宝安 18 家</b>无 OPC、无 WeWork，靠创富港 12 + Regus/Spaces 梧桐岛系 5 + 本地 1；<b>龙岗 29 家</b>高度集中在坂田（天安云谷、星河WORLD、乐荟、金荣达、国际机器人产业园 5 个 OPC + 创富港）而龙岗中心城/坪地几乎空白。<br>
+    <b>选点建议</b>：先看“硬件场景”面板锁定产业带 → 再用“离工厂/离机场/离华强北/离口岸近”排序 → 最后用“≤¥800”“景观”“政策/免租型”收敛；同楼不同品牌（如安联中心 Regus/Spaces、泰华梧桐中心 Regus/Spaces、平安 IFC Regus、春笋 TEC）可现场比价。`,
+  en:`<b>Density</b>: Nanshan 66 · Futian 63 · Longgang 29 · Bao'an 18 · Luohu 17 · Longhua 13 · Yantian 2 · Guangming 2 · Pingshan 1, <b>Dapeng 0</b>. 127 of the 211 entries are Chuangfugang, so real cross-brand comparison only exists in Nanshan Hi-Tech Park–Houhai, Futian CBD/Huaqiangbei, Luohu Diwang–Guomao, Bao'an Xixiang–Wutong Island, Longhua Minzhi–Qinghu and Bantian.<br>
+    <b>Sparse districts</b>: <b>Guangming</b> (Nantai Yunchuanggu, Guangyinli — both OPC/policy), <b>Pingshan</b> (Pingshan AI Future Camp only), <b>Yantian</b> (1 Chuangfugang + Ucommune OCT East · Tianlu, park-level coordinate), <b>Dapeng</b> none. In these districts you depend on OPC / park incentives or small local operators.<br>
+    <b>Luohu 17</b>: 12 are Chuangfugang (Diwang/Guomao/Dongmen old offices), the rest Regus Diwang/Xincailiao/Shenrun, πChuang, Plug and Play. <b>Bao'an 18</b>: no OPC, no WeWork — 12 Chuangfugang + 5 Regus/Spaces Wutong Island cluster + 1 local. <b>Longgang 29</b>: heavily concentrated in Bantian (Tian'an Cloud Park, Xinghe WORLD, Yuehui, Jinrongda, International Robotics Park — 5 OPCs — plus Chuangfugang), while Longgang city centre / Pingdi is nearly empty.<br>
+    <b>How to choose</b>: lock the industrial belt in the “hardware scenarios” panel → sort by distance to factories / airport / Huaqiangbei / port → narrow with “≤¥800”, “views”, “policy/free rent”. Same-building brands (Allianz Regus/Spaces, Taihua Wutong Regus/Spaces, Ping An IFC Regus, Spring Bamboo TEC) are worth price-shopping on site.`
+};
+
+const GUIDE = [
+  {need:["🔧 华强北采购 / 元器件（赛格、华强电子世界、华强广场）","🔧 Huaqiangbei sourcing / components (SEG, HQB Electronic World, Huaqiang Plaza)"],
+   why:["选福田华强北一带，国际/本地品牌混杂；OPC 与创客空间还能蹭样机与打样资源。","Futian Huaqiangbei: international and local brands mixed; OPC and maker spaces give access to samples and prototyping."],
+   picks:["华强北OPC社区","复兴世纪大厦","智方舟","赛格众创空间","汉国中心","佳和大厦","深纺大厦","兴华大厦"],
+   more:{q:"华强北采购", en:"Huaqiangbei sourcing"}},
+  {need:["🏭 代工 / 供应链 · 坂田华为","🏭 Contract manufacturing / supply chain · Huawei Bantian"],
+   why:["坂田华为基地周边 1.5–3km，OPC 政策型多，适合先小成本落地。","1.5–3 km around Huawei's Bantian campus; many policy OPCs — a cheap way to start."],
+   picks:["天安云谷","金荣达","星河WORLD","深业新场","乐荟中心"],
+   more:{q:"坂田", en:"Bantian"}},
+  {need:["🏭 代工 / 供应链 · 富士康龙华 / 清湖 / 观澜大浪","🏭 Contract manufacturing / supply chain · Foxconn Longhua / Qinghu / Guanlan·Dalang"],
+   why:["龙华清湖–民治一线，创富港多且贴着 4 号线；观澜/大浪工厂带无品牌点位，最近的是清湖/民治。","Longhua Qinghu–Minzhi line has plenty of Chuangfugang along Metro Line 4; the Guanlan/Dalang factory belt has no branded space — Qinghu/Minzhi or Guangyinli (12 km) are closest."],
+   picks:["星火空间","东盟大厦","美丽AAA","国鸿大厦","新城市花园","光引粒"],
+   more:{sort:"factory", zh:"按离工厂近排序", en:"Sort by distance to factories"}},
+  {need:["🏭 代工 / 供应链 · 宝安福永 / 沙井","🏭 Contract manufacturing / supply chain · Bao'an Fuyong / Shajing"],
+   why:["宝安北部只有创富港与园区办公；福永·沙井工业区内部无联合办公，需从沙井/福永/机场东开车进。","Bao'an north only has Chuangfugang and park offices; there is no coworking inside the Fuyong/Shajing industrial areas — drive in from Shajing / Fuyong / Airport East."],
+   picks:["巨基工业园","大悦城","梧桐岛","泰华梧桐","前海HOP"],
+   more:{q:"沙井", en:"Shajing"}},
+  {need:["🏭 代工 / 供应链 · 坪山比亚迪 / 东莞长安 / 松山湖","🏭 Contract manufacturing / supply chain · BYD Pingshan / Dongguan Chang'an / Songshan Lake"],
+   why:["坪山仅坪山 AI 未来营 1 家（政策型，硬件实验室）；再往北是龙岗中心城/坪地的创富港。东莞长安/松山湖无点位，最近只能从宝安西北部（沙井/福永）、光明或坪山自驾/高铁过去。","Pingshan has only Pingshan AI Future Camp (policy, hardware lab); further north are Chuangfugang in Longgang centre / Pingdi. Dongguan Chang'an / Songshan Lake have no entries — drive or take the train from Bao'an north-west, Guangming or Pingshan."],
+   picks:["坪山AI未来营","富德中心","万汇大厦","南太云创谷"],
+   more:{q:"坪山", en:"Pingshan"}},
+  {need:["🧪 快速打样 / 中试（3D 打印、贴片、CNC、手板）","🧪 Fast prototyping / pilot runs (3D print, SMT, CNC, hand samples)"],
+   why:["设备与供应链资源比工位更重要：柴火有 3D 打印/贴片机/CNC；创速工坊有手板/NPI 柔性产线与 1000+ 供应商；智方舟背靠 CEC 做原型打样。","Equipment and supplier access matter more than the desk: Chaihuo has 3D printers / SMT / CNC; Chuangsu Workshop has a hand-sample / NPI flex line and 1,000+ suppliers; Zhifangzhou does prototyping backed by CEC."],
+   picks:["柴火","创速工坊","智方舟","赛格众创","大公坊","坪山AI未来营"],
+   more:{q:"打样", en:"prototyping"}},
+  {need:["✈️ 出差 / 机场（SZX 宝安 T3）","✈️ Business travel / airport (SZX Bao'an T3)"],
+   why:["宝安 11/20 号线沿线最近（6.9–11km，9–11 分钟）；南山的科技园/前海/蛇口走 11 号线或沿江高速也可当天往返。","Bao'an along Metro Line 11/20 is closest (6.9–11 km, 9–11 min); Nanshan Hi-Tech Park / Qianhai / Shekou work as day trips via Line 11 or the Yanjiang expressway."],
+   picks:["泰华梧桐","梧桐岛","大悦城","前海HOP","置富广场","东方商务大厦","新城广场"],
+   more:{sort:"air", zh:"按离机场近排序", en:"Sort by distance to the airport"}},
+  {need:["🛂 深港跨境（福田 / 罗湖 / 深圳湾口岸、河套、前海）","🛂 Hong Kong cross-border (Futian / Luohu / Shenzhen Bay ports, Hetao, Qianhai)"],
+   why:["福田保税区与福田口岸最近（1.8–2.4km）；罗湖口岸富临大酒店 1.5km；深圳湾口岸有 TEC 钻石塔、优客工场阿里云；前海梦工场是深港政策载体。","Futian Bonded Zone / Futian Port are closest (1.8–2.4 km); Fulin Hotel is 1.4 km from Luohu Port; Shenzhen Bay has TEC Diamond Tower and Ucommune Alibaba Cloud; Qianhai Dream Factory is the Shenzhen–HK policy platform."],
+   picks:["中天元","现代商务","广银大厦","富临大酒店","钻石塔","阿里云","梦工场","深圳北站"],
+   more:{sort:"port", zh:"按离口岸近排序", en:"Sort by distance to ports"}},
+  {need:["👥 招人 / 科技园（南山）· 西丽大学城","👥 Hiring / Hi-Tech Park (Nanshan) · Xili university town"],
+   why:["科技园、后海、前海是硬件公司与人选最密的区域；西丽（留仙洞/万科云城）有柴火、创速工坊、模力营，靠近深大/南科大/哈工大。","Hi-Tech Park, Houhai and Qianhai have the densest hardware talent; Xili (Liuxiandong / Vanke Cloud City) has Chaihuo, Chuangsu Workshop and Moliying, close to Shenzhen University, SUSTech and HIT."],
+   picks:["WeWork","康佳研发","威新软件","TCL大厦","中国华润大厦","阿里云","BEEPLUS","模力营"],
+   more:{q:"科技园", en:"Hi-Tech Park"}},
+  {need:["💼 融资路演 / 客户接待（福田 CBD、后海、前海）","💼 Fundraising / client meetings (Futian CBD, Houhai, Qianhai)"],
+   why:["需要天际线、地标楼与会议配套：平安 IFC 85F、地王、春笋、后海超高层、前海世茂 58F。","You want skyline, landmark towers and meeting facilities: Ping An IFC 85F, Diwang, Spring Bamboo, Nanshan/Houhai towers, Qianhai Shimao 58F."],
+   picks:["平安国际金融中心","地王大厦","中洲控股","前海世茂","中国华润大厦","深业上城","天利中央","创维海外","海运中心","东方新天地"],
+   more:{q:"海景", en:"sea view"}},
+  {need:["💸 低成本 / 政策免租","💸 Low cost / policy free rent"],
+   why:["OPC 与孵化器多为免租/补贴但需审核；创富港 ¥500–800 起（估）覆盖最广；Ucommune ¥400–600 有低价档；Regus 创维/梧桐岛/大悦城 ¥30–40/天适合短驻。点右侧“免租”可看全部政策免租条目，或用上方租金筛选“政策 / 免租型”。","OPC and incubators are mostly free or subsidised but need approval; Chuangfugang from ¥500–800 (est.) is the broadest; Ucommune has ¥400–600 options; Regus Skyworth / Wutong Island / Dayuecheng at ¥30–40/day suit short stays. Click “free rent” for all policy entries, or use the “Policy / free rent” rent filter above."],
+   picks:["模力营","南太云创谷","乐荟中心","康利城","光引粒","天使荟","创富港","优客工场","创维海外","梧桐岛"],
+   more:{q:"免租", en:"rent-free"}},
+  {need:["🌆 景观 / 高层天际线","🌆 Views / high-rise skyline"],
+   why:["以福田 CBD、后海、前海、罗湖地标为主；梧桐岛是少见的低密海景园区，东部华侨城在山里。","Mostly Futian CBD, Houhai, Qianhai and Luohu landmarks; Wutong Island is a rare low-density waterfront campus, OCT East sits in the hills."],
+   picks:["平安国际金融中心","地王大厦","中洲控股","前海世茂","中国华润大厦","阿里云","深业上城","梧桐岛","东部华侨城","创维海外"],
+   more:{q:"海景", en:"sea view"}}
+];
+
+/* manual English labels for guide picks that match more than one space */
+const PICK_EN = {
+  "WeWork":"WeWork","创富港":"Chuangfugang (CFG)","优客工场":"Ucommune","梧桐岛":"Wutong Island",
+  "泰华梧桐":"Taihua Wutong Center","佳和大厦":"Jiahe Building","深纺大厦":"Shenfang Building",
+  "兴华大厦":"Xinghua Building","阿里云":"Alibaba Cloud","天安云谷":"Tian'an Cloud Park",
+  "中国华润大厦":"China Resources Tower","深业上城":"UpperHills","天利中央":"Tianli Central",
+  "复兴世纪大厦":"Fuxing Century Building","东盟大厦":"Dongmeng Building","星河WORLD":"Xinghe WORLD",
+  "乐荟中心":"Yuehui Center","金荣达":"Jinrongda","光引粒":"Guangyinli","大悦城":"Dayuecheng",
+  "深业新场":"Shum Yip Xinchang","创维海外":"Skyworth Overseas","东部华侨城":"OCT East",
+  "深圳北站":"Shenzhen North Station","梦工场":"Qianhai Dream Factory","深业金融基地":"Shum Yip Financial Base",
+  "佳和大厦":"Jiahe Building","赛格众创":"SEG Makerspace","力合":"Lihe",
+  "巨基工业园":"Juji Industrial Park","置富广场":"Fortune Plaza","东方商务大厦":"Oriental Business Building",
+  "新城广场":"Xincheng Plaza","现代商务":"Modern Business Building","广银大厦":"Guangyin Building",
+  "海运中心":"Maritime Center","东方新天地":"Oriental New World Plaza","同心大厦":"Tongxin Building"
+};
+
+/* ===== DATA ===== */
+const DATA = /*__SPACES__*/[];
+const METRICS = /*__METRICS__*/{};
+const EN = /*__I18N__*/{};
+
+let LANG = "zh";
+try{ if(localStorage.getItem("szcw_lang")==="en") LANG="en"; }catch(e){}
+
+/* merge per-space metrics (station, walk, airport/factory/port, mall, food) into the records */
+DATA.forEach(s=>{
+  Object.assign(s, METRICS[s.id] || {});
+  /* monthly rent = lowest listed tier; Regus day rates x21 days; policy = 0; "ask" = no number */
+  if(s.pkind==="policy") s.perMonth = 0;
+  else if(s.pkind==="ask" || s.pmin==null) s.perMonth = null;
+  else if(s.pkind==="day") s.perMonth = s.pmin * 21;
+  else s.perMonth = s.pmin;
+});
+
+const FLOOR_EN = {"B4层":"B4","一座3F/三座13F":"Tower 1 3F / Tower 3 13F"};
+
+const BASE_TITLE = "深圳联合办公地图 · 211 个点位 / 价格 / 地铁 / 景观 / 机场·工厂·口岸距离";
+const T_EN = {
+  points:"spaces", brandsTypes:"brands / types", districts:"districts",
+  near:"≤350m from exit", view2:"views ★★+", budget:"≤¥800/mo", budgetNote:"incl. est./policy", policy:"policy / free-rent",
+  showing:(n,t)=>`Showing ${n} / ${t} spaces`,
+  empty:"No matches. Try another keyword or hit Reset.",
+  allBrands:"All brands / types", allDistricts:"All districts", allLines:"All lines",
+  lineLabel:x=>x==="6B"?"Metro Line 6 branch":`Metro Line ${x}`,
+  viewLandmark:"Landmark view", viewGood:"View", est:"est.", coordEst:"coord est.", street:"street-level",
+  policyPrice:"policy price", unknownLine:"line n/a", noMetro:"Metro —",
+  walkEst:w=>`≈${w}m (est.)`, walk:w=>`~${w}m`, min:m=>` · ${m} min`,
+  hqb:"HQB", within1km:n=>`${n} within 1km`, food:(a,b)=>`${a} within 500m / ${b} within 800m`,
+  walkLegend:"walk est.", countUnit:"spaces",
+  guideSearch:q=>`Search “${q}” ▸`,
+  moreSort:l=>`${l} ▸`,
+  source:"Source: ", enquire:"Enquire"
+};
+
+const $ = id => document.getElementById(id);
+const elList=$("list"), elCount=$("count"), elStats=$("stats"), elMap=$("map");
+const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const c = s => BCOLOR[s.brand] || "#94a3b8";
+const isEN = () => LANG==="en";
+const tx = (zh,en) => isEN()? en : zh;
+
+function buildEn(){
+  DATA.forEach(s=>{
+    s._en = {
+      name: (EN.name||{})[s.name] || s.name,
+      addr: (EN.addr||{})[s.addr] || s.addr,
+      note: (EN.note||{})[s.note] || s.note || "",
+      view_note: (EN.view_note||{})[s.view_note] || s.view_note || "",
+      price_text: (EN.price_text||{})[s.price_text] || s.price_text || "",
+      src_name: (EN.src_name||{})[s.src_name] || s.src_name || "",
+      floor: FLOOR_EN[s.floor] || s.floor || "",
+      tags: (s.tags||[]).map(t=> (EN.tag||{})[t] || t),
+      st: (EN.station||{})[s.st] || s.st || "",
+      mall: (EN.mall||{})[s.mall] || s.mall || ""
+    };
+  });
+}
+
+/* ===== STATE ===== */
+const state = {q:"", tier:0, brand:"", district:"", line:"", budget:"", view:"", sort:"", proto:false, chip:null};
+
+/* field accessor respecting language */
+function V(s,k){
+  if(!isEN()) return s[k];
+  if(k==="brand") return BRAND_EN[s.brand] || s.brand;
+  if(k==="district") return DISTRICT_EN[s.district] || s.district;
+  if(k==="fac") return FAC_EN[s.fac] || s.fac;
+  if(k==="port") return PORT_EN[s.port] || s.port;
+  if(k==="floor" && s._en) return s._en.floor;
+  const v = s._en ? s._en[k] : undefined;
+  return (v===undefined || v===null) ? s[k] : v;
+}
+
+/* ===== HEADER STATS ===== */
+function renderStats(){
+  const total=DATA.length, near=DATA.filter(s=>s.tier===1).length;
+  const brands=new Set(DATA.map(s=>s.brand)).size, dists=new Set(DATA.map(s=>s.district)).size;
+  const v2=DATA.filter(s=>s.view>=2).length, policy=DATA.filter(s=>s.pkind==="policy").length;
+  const budget=DATA.filter(s=>s.perMonth!=null && s.perMonth<=800).length;
+  if(isEN()){
+    elStats.innerHTML =
+      `<div class="stat"><b>${total}</b>${T_EN.points}</div>
+       <div class="stat"><b>${brands}</b>${T_EN.brandsTypes}</div>
+       <div class="stat"><b>${dists}</b>${T_EN.districts}</div>
+       <div class="stat"><b>${near}</b>${T_EN.near}</div>
+       <div class="stat"><b>${v2}</b>${T_EN.view2}</div>
+       <div class="stat" title="Includes Chuangfugang district estimates and policy/free-rent entries (counted as ¥0); Regus day rates ×21"><b>${budget}</b>${T_EN.budget}<span style="color:#6b7c93;font-size:10.5px"> ${T_EN.budgetNote}</span></div>
+       <div class="stat"><b>${policy}</b>${T_EN.policy}</div>`;
+  } else {
+    elStats.innerHTML =
+      `<div class="stat"><b>${total}</b>点位</div>
+       <div class="stat"><b>${brands}</b>品牌 / 类型</div>
+       <div class="stat"><b>${dists}</b>区</div>
+       <div class="stat"><b>${near}</b>出站 ≤350m</div>
+       <div class="stat"><b>${v2}</b>景观 ★★+</div>
+       <div class="stat" title="含创富港区域估算价与政策/免租（按 0 元计）；Regus 按日价×21 折算"><b>${budget}</b>≤¥800/月<span style="color:#6b7c93;font-size:10.5px"> 含估/政策</span></div>
+       <div class="stat"><b>${policy}</b>政策 / 免租型</div>`;
+  }
+}
+
+/* ===== LEGEND + BRAND CARDS + GAPS ===== */
+function renderBrands(){
+  $("legend").innerHTML = BRAND_ORDER.map(b=>`<span><i class="sw" style="background:${BCOLOR[b]}"></i>${isEN()? (BRAND_EN[b]||b) : b}</span>`).join("")
+    + `<span><i class="sw" style="background:#1f2c44;border:1px dashed #7b8ca6"></i>${isEN()?T_EN.walkLegend:"步距估算"}</span>`;
+  $("brands").innerHTML = BRAND_INFO.map(x=>{
+    const n = DATA.filter(s=>s.brand===x.b).length;
+    return `<div class="bcard">
+      <h4><i class="sw" style="background:${BCOLOR[x.b]}"></i>${isEN()? (BRAND_EN[x.b]||x.b) : x.b} <span style="color:#96a6bd;font-weight:500;font-size:12px">· ${n} ${isEN()?"spaces":"家"}</span></h4>
+      <div><b>💰 ${isEN()? x.price_en : x.price}</b></div>
+      <div style="margin-top:4px">📄 ${isEN()? x.lease_en : x.lease}</div>
+      <div class="meta">${isEN()? x.note_en : x.note}</div>
+    </div>`;}).join("");
+  $("gaps").innerHTML = isEN()? GAPS.en : GAPS.zh;
+}
+
+/* ===== BUILD FILTERS ===== */
+function buildFilters(){
+  const keep = {brand:state.brand, district:state.district, line:state.line};
+  const ds=[...new Set(DATA.map(s=>s.district))].sort((a,b)=>DATA.filter(x=>x.district===b).length-DATA.filter(x=>x.district===a).length);
+  $("brand").innerHTML = `<option value="">${isEN()?T_EN.allBrands:"全部品牌 / 类型"}</option>` +
+    BRAND_ORDER.map(x=>`<option value="${esc(x)}">${esc(isEN()? (BRAND_EN[x]||x) : x)}</option>`).join("");
+  $("district").innerHTML = `<option value="">${isEN()?T_EN.allDistricts:"全部区域"}</option>` +
+    ds.map(x=>`<option value="${esc(x)}">${esc(isEN()? (DISTRICT_EN[x]||x) : x)}</option>`).join("");
+  const lines=[...new Set(DATA.flatMap(s=>(s.line||"").split("/")))].filter(x=>x && x!=="?").sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
+  $("line").innerHTML = `<option value="">${isEN()?T_EN.allLines:"全部线路"}</option>` +
+    lines.map(x=>`<option value="${esc(x)}">${esc(isEN()? T_EN.lineLabel(x) : ("地铁 "+(x==="6B"?"6 支线":x)+" 号线"))}</option>`).join("");
+  $("brand").value = keep.brand; $("district").value = keep.district; $("line").value = keep.line;
+}
+
+/* ===== FILTER MATCH ===== */
+function haystack(s){
+  return [s.name,s.brand,s.district,s.addr,s.st,s.exit,s.line,s.price_text,(s.tags||[]).join(" "),s.note,s.view_note,s.mall,
+          s._en ? [s._en.name,s._en.addr,s._en.price_text,s._en.st,s._en.mall,s._en.note,s._en.view_note,(s._en.tags||[]).join(" ")].join(" ") : "",
+          s._en? s._en.note:"", s._en? s._en.view_note:"",
+          BRAND_EN[s.brand]||"", DISTRICT_EN[s.district]||"", FAC_EN[s.fac]||"", PORT_EN[s.port]||"", s.fac||"", s.port||""].join(" ").toLowerCase();
+}
+function matches(s){
+  if(state.tier && s.tier!==state.tier) return false;
+  if(state.brand && s.brand!==state.brand) return false;
+  if(state.district && s.district!==state.district) return false;
+  if(state.line && !(s.line||"").split("/").includes(state.line)) return false;
+  if(state.view && !(s.view>=parseInt(state.view,10))) return false;
+  if(state.proto && !s.proto) return false;
+  if(state.budget){
+    if(state.budget==="policy"){ if(s.pkind!=="policy") return false; }
+    else if(state.budget==="priced"){ if(s.perMonth==null || s.pkind==="policy") return false; }
+    else if(s.perMonth==null || s.perMonth>parseInt(state.budget,10)) return false;
+  }
+  if(state.q){
+    if(!haystack(s).includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+function sortList(list){
+  const s=state.sort, N=v=>v==null?1e9:v;
+  if(s==="price") list.sort((a,b)=>N(a.perMonth||null)-N(b.perMonth||null) || (a.est?1:0)-(b.est?1:0));
+  else if(s==="air") list.sort((a,b)=>N(a.air_km)-N(b.air_km));
+  else if(s==="factory") list.sort((a,b)=>N(a.fac_km)-N(b.fac_km));
+  else if(s==="hqb") list.sort((a,b)=>N(a.hqb_km)-N(b.hqb_km));
+  else if(s==="port") list.sort((a,b)=>N(a.port_km)-N(b.port_km));
+  else if(s==="mall") list.sort((a,b)=>N(a.mall_m)-N(b.mall_m));
+  else if(s==="food") list.sort((a,b)=>N(b.food500)-N(a.food500));
+  else if(s==="view") list.sort((a,b)=>b.view-a.view || a.tier-b.tier);
+  else if(s==="walk") list.sort((a,b)=>(a.kind==="est"?1:0)-(b.kind==="est"?1:0) || N(a.walk)-N(b.walk));
+  else list.sort((a,b)=>a.tier-b.tier || b.view-a.view || N(a.walk)-N(b.walk));
+  return list;
+}
+
+/* ===== TEXT HELPERS ===== */
+function walkText(s){
+  if(!s.st) return isEN()? T_EN.noMetro : "地铁 —";
+  const st = V(s,"st");
+  const ln = s.line && s.line!=="?" ? (isEN()? T_EN.lineLabel(s.line): `${s.line} 号线`) : (isEN()? T_EN.unknownLine : "线路待核");
+  const w = s.kind==="est" ? (isEN()? T_EN.walkEst(s.walk) : `≈${s.walk}m（估）`) : (isEN()? T_EN.walk(s.walk) : `~${s.walk}m`);
+  const min = s.walk_min ? (isEN()? T_EN.min(s.walk_min) : ` · ${s.walk_min}分`) : "";
+  return `🚇 <b>${esc(st)}</b>${s.exit?` <span class="exit">${esc(s.exit)}</span>`:""} · ${esc(ln)} <span class="walk">${w}${min}</span>`;
+}
+function priceShort(s){
+  if(s.brand==="创富港") return isEN()? `from ¥${s.pmin} /person/mo` : `¥${s.pmin} 起 /人/月`;
+  return isEN()? (s._en.price_text || s.price_text || T_EN.enquire) : (s.price_text || "询价");
+}
+function commute(s){
+  if(isEN()){
+    return [
+      s.air_km!=null ? `✈️ ${s.air_km}km · ${s.air_min} min` : "",
+      s.fac_km!=null ? `🏭 ${esc(V(s,"fac"))} ${s.fac_km}km` : "",
+      s.port_km!=null ? `🛂 ${esc(V(s,"port"))} ${s.port_km}km` : "",
+      s.hqb_km!=null ? `🔌 ${T_EN.hqb} ${s.hqb_km}km` : ""
+    ].filter(Boolean);
+  }
+  return [
+    s.air_km!=null ? `✈️ ${s.air_km}km · ${s.air_min}分` : "",
+    s.fac_km!=null ? `🏭 ${esc(s.fac)} ${s.fac_km}km` : "",
+    s.port_km!=null ? `🛂 ${esc(s.port)} ${s.port_km}km` : "",
+    s.hqb_km!=null ? `🔌 华强北 ${s.hqb_km}km` : ""
+  ].filter(Boolean);
+}
+function amenity(s){
+  const mallName = V(s,"mall");
+  if(isEN()){
+    const mall = mallName ? `${esc(mallName)} ${s.mall_m}m (${T_EN.within1km(s.mall_n)})` : (s.mall_m!=null? `${s.mall_m}m (${T_EN.within1km(s.mall_n)})`: "—");
+    return [`🛍 ${mall}`, s.food500!=null? `🍜 ${T_EN.food(s.food500, s.food800)}`:""].filter(Boolean);
+  }
+  const mall = mallName ? `${esc(mallName)} ${s.mall_m}m（1km内 ${s.mall_n} 家）` : (s.mall_m!=null?`${s.mall_m}m`:"—");
+  return [`🛍 ${mall}`, s.food500!=null?`🍜 500m内 ${s.food500} 家 / 800m内 ${s.food800} 家`:""].filter(Boolean);
+}
+function tagsOf(s){
+  const arr = isEN()? (s._en.tags||[]) : (s.tags||[]);
+  return arr.filter(t=>t!=="Near metro" && t!=="近地铁" && t!=="View potential" && t!=="景观潜力").slice(0,4);
+}
+
+/* ===== CARD HTML ===== */
+function cardHTML(s){
+  const bc=c(s);
+  const vbadge = s.view>=2 ? `<span class="vbadge">🌆 ${"★".repeat(s.view)} ${isEN()? (s.view>=3?T_EN.viewLandmark:T_EN.viewGood) : (s.view>=3?"地标景观":"景观")}</span>` : "";
+  const geoFlag = s.geo==="approx" ? `<span class="estflag">${isEN()?T_EN.coordEst:"坐标估"}</span>` : s.geo==="street" ? `<span class="estflag">${isEN()?T_EN.street:"街道级"}</span>` : "";
+  const tagHtml = tagsOf(s).map(t=>`<span class="tag">#${esc(t)}</span>`).join("");
+  const notes = [];
+  if(s.view>=2 && V(s,"view_note")) notes.push(`🌆 ${esc(V(s,"view_note"))}`);
+  if(V(s,"note")) notes.push(esc(V(s,"note")));
+  const estFlag = isEN()? T_EN.est : "估";
+  const polFlag = isEN()? T_EN.policyPrice : "政策价";
+  return `<div class="card" data-id="${esc(s.id)}" style="border-left-color:${bc}">
+    <div class="top"><span class="brandtag" style="background:${bc}">${esc(V(s,"brand"))}</span><span><span class="dist">${esc(V(s,"district"))}</span> ${vbadge}</span></div>
+    <h3>${esc(V(s,"name"))}${V(s,"floor")?` <span class="fl">${esc(V(s,"floor"))}</span>`:""}${geoFlag}</h3>
+    <div class="metro">${walkText(s)}</div>
+    <div class="pricerow" title="${esc(V(s,"price_text")||"")}">💰 ${esc(priceShort(s))}${s.est?`<span class="estflag">${estFlag}</span>`:""}${s.pkind==="policy"?`<span class="estflag">${polFlag}</span>`:""}</div>
+    <div class="distrow">${commute(s).map(t=>`<span>${t}</span>`).join("")}</div>
+    <div class="amrow">${amenity(s).map(t=>`<span>${t}</span>`).join("")}</div>
+    ${tagHtml?`<div class="tagrow">${tagHtml}</div>`:""}
+    ${notes.length?`<div class="note2">${notes.join(" · ")}</div>`:""}
+    <div class="addr">${esc(V(s,"addr"))}</div>
+  </div>`;
+}
+
+/* ===== MAP (Leaflet) ===== */
+let map=null, layer=null, markers={}, mapReady=false;
+function initMap(){
+  if(window.__leafletFailed || typeof L==="undefined"){ renderFallback(); return; }
+  map = L.map("map",{scrollWheelZoom:true}).setView([22.555,114.045],11);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19, attribution:"© OpenStreetMap contributors"
+  }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+  DATA.forEach(s=>{
+    const bc=c(s);
+    const m=L.circleMarker([s.lat,s.lng],{
+      radius: s.tier===1?9:7, color:"#0b1220", weight:2, fillColor:bc,
+      fillOpacity: s.tier===4?0.55:0.95, dashArray: s.tier===4?"2,2":null
+    });
+    m.bindPopup(popupHTML(s),{maxWidth:320});
+    m.on("click",()=>highlight(s.id,false));
+    markers[s.id]=m;
+  });
+  mapReady=true;
+}
+function popupHTML(s){
+  const bc=c(s);
+  const notes = [];
+  if(s.view>=2 && V(s,"view_note")) notes.push(`🌆 ${esc(V(s,"view_note"))}`);
+  if(V(s,"note")) notes.push(esc(V(s,"note")));
+  const estFlag = isEN()? T_EN.est : "估";
+  return `<b>${esc(V(s,"name"))}</b>${V(s,"floor")?` · ${esc(V(s,"floor"))}`:""}<br>
+    <span style="background:${bc};color:#0b1220;border-radius:999px;padding:0 7px;font-size:11px;font-weight:700">${esc(V(s,"brand"))}</span>
+    <span style="color:#64748b"> · ${esc(V(s,"district"))}</span><br>
+    ${walkText(s)}<br>
+    💰 ${esc(V(s,"price_text")||T_EN.enquire)}${s.est?` <span class="estflag">${estFlag}</span>`:""}${s.pkind==="policy"?` <span class="estflag">${isEN()?T_EN.policyPrice:"政策价"}</span>`:""}<br>
+    ${commute(s).join("<br>")}<br>
+    ${amenity(s).join("<br>")}<br>
+    ${notes.length?notes.join("<br>")+"<br>":""}
+    <span style="color:#64748b">${esc(V(s,"addr"))}</span><br>
+    <a href="${esc(s.src)}" target="_blank" rel="noopener" style="font-size:11.5px">${isEN()?T_EN.source:"来源："}${esc(V(s,"src_name")||tx("公开资料","public sources"))}</a>`;
+}
+
+/* ===== FALLBACK SVG MAP ===== */
+function renderFallback(){
+  elMap.innerHTML = isEN()
+    ? '<div style="padding:18px;color:#96a6bd;font-size:13px">The map library failed to load (possibly offline). Showing a schematic dot map — search and the list still work; click a dot for details.</div><div id="fbWrap" style="height:calc(100% - 60px);position:relative"></div>'
+    : '<div style="padding:18px;color:#96a6bd;font-size:13px">地图库未能加载（可能离线）。已切换为示意点位图 —— 搜索与列表仍可用，点击圆点查看指引。</div><div id="fbWrap" style="height:calc(100% - 60px);position:relative"></div>';
+  elMap.style.background="#0e1729";
+}
+function fallbackUpdate(list){
+  const wrap=document.getElementById("fbWrap"); if(!wrap) return;
+  const W=820,H=560,pad=46;
+  const lats=DATA.map(s=>s.lat), lngs=DATA.map(s=>s.lng);
+  const minLat=Math.min(...lats)-0.008,maxLat=Math.max(...lats)+0.008;
+  const minLng=Math.min(...lngs)-0.008,maxLng=Math.max(...lngs)+0.008;
+  const x=lng=>pad+(lng-minLng)/(maxLng-minLng)*(W-2*pad);
+  const y=lat=>pad+(maxLat-lat)/(maxLat-minLat)*(H-2*pad);
+  const ids=new Set(list.map(s=>s.id));
+  let dots="";
+  DATA.forEach(s=>{
+    const on=ids.has(s.id), bc=c(s);
+    dots += `<circle class="fb-dot" cx="${x(s.lng).toFixed(1)}" cy="${y(s.lat).toFixed(1)}" r="${on?(s.tier===1?9:7):5}"
+      fill="${on?bc:'#334155'}" stroke="#0b1220" stroke-width="2" data-id="${esc(s.id)}"
+      style="opacity:${on?0.95:0.3}" />`;
+  });
+  wrap.innerHTML=`<svg class="fallback-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+     <rect x="0" y="0" width="${W}" height="${H}" fill="#0e1729"/>
+     <text x="${pad}" y="26" fill="#5b6b82" font-size="13">${isEN()?"Schematic dot map (not to scale) · click a dot":"示意点位图（非精确比例）· 点击圆点查看"}</text>
+     ${dots}
+   </svg><div id="fbInfo" style="position:absolute;left:12px;bottom:12px;max-width:74%;background:#12233f;border:1px solid #2b3a55;border-radius:10px;padding:10px 12px;font-size:12.5px;display:none"></div>`;
+  wrap.querySelectorAll(".fb-dot").forEach(circle=>{
+    circle.addEventListener("click",()=>{
+      const s=DATA.find(z=>z.id===circle.getAttribute("data-id"));
+      const info=document.getElementById("fbInfo");
+      info.style.display="block";
+      info.innerHTML=`<b>${esc(V(s,"name"))}</b> · ${esc(V(s,"brand"))} · ${esc(V(s,"district"))}<br>${walkText(s)}<br>${commute(s).join(" · ")}<br>${amenity(s).join(" · ")}<br><span style="color:#94a3b8">${esc(V(s,"addr"))}</span>`;
+      highlight(s.id,false);
+    });
+  });
+}
+
+/* ===== RENDER ===== */
+function render(){
+  const list=sortList(DATA.filter(matches));
+  elCount.textContent = isEN()? T_EN.showing(list.length, DATA.length) : `显示 ${list.length} / ${DATA.length} 个点位`;
+  elList.innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty">${isEN()?T_EN.empty:"没有匹配的点位，试试其他关键词或点“重置”。"}</div>`;
+  if(mapReady){
+    layer.clearLayers();
+    list.forEach(s=>layer.addLayer(markers[s.id]));
+    list.forEach(s=>{ const m=markers[s.id]; if(m && m.getPopup()) m.setPopupContent(popupHTML(s)); });
+  } else {
+    fallbackUpdate(list);
+  }
+}
+
+/* ===== HIGHLIGHT ===== */
+function highlight(id, panMap){
+  document.querySelectorAll(".card.active").forEach(el=>el.classList.remove("active"));
+  const card=elList.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if(card){ card.classList.add("active"); card.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+  if(mapReady && panMap!==false){
+    const s=DATA.find(z=>z.id===id), m=markers[id];
+    if(!layer.hasLayer(m)) layer.addLayer(m);
+    map.setView([s.lat,s.lng],15,{animate:true});
+    m.openPopup();
+  }
+}
+
+/* ===== GUIDE ===== */
+function pickEn(q){
+  const lq=q.toLowerCase();
+  const hits=DATA.filter(s=>haystack(s).includes(lq));
+  if(hits.length===1) return V(hits[0],"name");
+  return PICK_EN[q] || (EN.name||{})[q] || q;
+}
+function renderGuide(){
+  $("guide").innerHTML = GUIDE.map(r=>{
+    const zh = !isEN();
+    const label = p => zh ? p : pickEn(p);
+    const enQ = p => {
+      if(zh) return p;
+      const hits = DATA.filter(s=>haystack(s).includes(p.toLowerCase()));
+      return hits.length===1 ? V(hits[0],"name") : p;
+    };
+    const moreChip = r.more.sort
+      ? `<a class="pick more" data-sort="${r.more.sort}">${zh ? r.more.zh : r.more.en} ▸</a>`
+      : `<a class="pick more" data-q="${esc(r.more.q)}" data-q-en="${esc(r.more.en)}" data-show-en="${esc(r.more.en)}">${zh?`搜“${esc(r.more.q)}” ▸`:`${esc(r.more.en)} ▸`}</a>`;
+    return `<div class="guide-row">
+      <div class="gneed">${zh? r.need[0] : r.need[1]}</div>
+      <div class="gwhy">${zh? r.why[0] : r.why[1]}</div>
+      <div class="gpicks">${r.picks.map(p=>`<a class="pick" data-q="${esc(p)}" data-q-en="${esc(enQ(p))}" data-show-en="${esc(label(p))}">${esc(label(p))}</a>`).join("")}${moreChip}</div>
+    </div>`;
+  }).join("");
+}
+
+/* ===== APPLY LANGUAGE ===== */
+function applyLang(){
+  document.documentElement.classList.toggle("en", isEN());
+  document.documentElement.lang = isEN()? "en" : "zh-CN";
+  document.title = isEN()
+    ? "Shenzhen Coworking Map · 211 spaces / price / metro / views / airport·factories·ports"
+    : BASE_TITLE;
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    if(!el.dataset.zh) el.dataset.zh = el.textContent;
+    el.textContent = isEN()? el.dataset.en : el.dataset.zh;
+  });
+  document.querySelectorAll("[data-en-ph]").forEach(el=>{
+    if(!el.dataset.zhPh) el.dataset.zhPh = el.placeholder;
+    el.placeholder = isEN()? el.dataset.enPh : el.dataset.zhPh;
+  });
+  $("lang").textContent = isEN()? "中文" : "EN";
+  if(state.chip){
+    state.q = isEN()? state.chip.en : state.chip.zh;
+    $("q").value = isEN()? state.chip.showEn : state.chip.showZh;
+  }
+  buildFilters();
+  renderStats();
+  renderBrands();
+  renderGuide();
+  render();
+}
+$("lang").addEventListener("click",()=>{
+  LANG = isEN()? "zh" : "en";
+  try{ localStorage.setItem("szcw_lang", LANG); }catch(e){}
+  applyLang();
+});
+
+/* ===== EVENTS ===== */
+$("q").addEventListener("input",e=>{state.q=e.target.value.trim();state.chip=null;render();});
+$("brand").addEventListener("change",e=>{state.brand=e.target.value;render();});
+$("district").addEventListener("change",e=>{state.district=e.target.value;render();});
+$("line").addEventListener("change",e=>{state.line=e.target.value;render();});
+$("budget").addEventListener("change",e=>{state.budget=e.target.value;render();});
+$("view").addEventListener("change",e=>{state.view=e.target.value;render();});
+$("sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
+$("proto").addEventListener("change",e=>{state.proto=e.target.checked;render();});
+$("reset").addEventListener("click",()=>{
+  state.q="";state.tier=0;state.brand="";state.district="";state.line="";state.budget="";state.view="";state.sort="";state.proto=false;state.chip=null;
+  $("q").value=""; ["brand","district","line","budget","view","sort"].forEach(id=>$(id).value=""); $("proto").checked=false;
+  document.querySelectorAll("#tiers .tbtn").forEach(x=>x.classList.toggle("active",x.dataset.tier==="0"));
+  render();
+});
+$("tiers").addEventListener("click",e=>{
+  const b=e.target.closest(".tbtn"); if(!b) return;
+  document.querySelectorAll("#tiers .tbtn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.tier=parseInt(b.dataset.tier,10);
+  render();
+});
+elList.addEventListener("click",e=>{
+  const card=e.target.closest(".card"); if(!card) return;
+  highlight(card.dataset.id, true);
+});
+$("guide").addEventListener("click",e=>{
+  const p=e.target.closest(".pick"); if(!p) return;
+  if(p.dataset.sort){
+    state.q=""; $("q").value=""; state.chip=null; state.sort=p.dataset.sort; $("sort").value=state.sort;
+  } else {
+    const q=p.dataset.q, qEn=p.dataset.qEn||q, showEn=p.dataset.showEn||qEn;
+    state.chip={zh:q, en:qEn, showZh:q, showEn};
+    state.q = isEN()? qEn : q;
+    $("q").value = isEN()? showEn : q;
+  }
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ===== INIT ===== */
+buildEn();
+initMap();
+applyLang();
+</script>
+</body>
+</html>
