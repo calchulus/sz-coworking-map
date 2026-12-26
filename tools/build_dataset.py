@@ -169,8 +169,24 @@ def area_tags(text):
 
 
 def parse_floor(name):
-    m = re.search(r"\((\d+)[^)]*\)", name)
-    return f"{m.group(1)}F" if m else ""
+    # Only treat a parenthesised number as a floor when it carries a floor marker.
+    # Bare numbers like (1201)/(405)/(107) are room/unit codes, not floors.
+    t = name.replace("（", "(").replace("）", ")")
+    sep = lambda g: g.replace("、", "/").replace("，", "/").replace(",", "/")
+    for inner in re.findall(r"\(([^)]*)\)", t):
+        # number(s) + 楼/层: (13楼) (2、3、4楼) (1-3楼) (3楼A区) (5栋5楼)
+        m = re.search(r"(\d+(?:[、,，]\d+)*(?:-\d+)?)\s*(?:楼|层)", inner)
+        if m:
+            return f"{sep(m.group(1))}F"
+        # number(s) + F: (12F)
+        m = re.search(r"(\d+(?:[、,，]\d+)*(?:-\d+)?)\s*[Ff]$", inner)
+        if m:
+            return f"{sep(m.group(1))}F"
+        # floor+unit code: (9B1) (6B2) (2D1) -> floor 9/6/2
+        m = re.fullmatch(r"(\d+)[A-Za-z]\d+", inner)
+        if m:
+            return f"{m.group(1)}F"
+    return ""
 
 
 def build_cf(districts):

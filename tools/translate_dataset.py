@@ -37,7 +37,6 @@ SUBS = [
     ("Fugipark", "Fujipark"),
     ("Lehui Center", "Yuehui Center"),
     ("Spaces OCT Harbour Q Plex", "Spaces Q Plex (OCT)"),
-    ("Angel Club", "Tianshihui Angel Club"),
 ]
 
 
@@ -49,7 +48,10 @@ def postfix(s, bucket=None, zh=None):
         return OVR[bucket][zh]
     s = html.unescape(s)
     for a, b in SUBS:
-        s = s.replace(a, b)
+        # idempotent: skip once the target form is present, so re-running never
+        # accumulates a prefix for rules whose output contains their input.
+        if a in s and b not in s:
+            s = s.replace(a, b)
     return s
 
 

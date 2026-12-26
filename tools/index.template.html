@@ -596,7 +596,7 @@ function matches(s){
 }
 function sortList(list){
   const s=state.sort, N=v=>v==null?1e9:v;
-  if(s==="price") list.sort((a,b)=>N(a.perMonth||null)-N(b.perMonth||null) || (a.est?1:0)-(b.est?1:0));
+  if(s==="price") list.sort((a,b)=>N(a.perMonth)-N(b.perMonth) || (a.est?1:0)-(b.est?1:0));
   else if(s==="air") list.sort((a,b)=>N(a.air_km)-N(b.air_km));
   else if(s==="factory") list.sort((a,b)=>N(a.fac_km)-N(b.fac_km));
   else if(s==="hqb") list.sort((a,b)=>N(a.hqb_km)-N(b.hqb_km));
